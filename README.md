@@ -203,6 +203,7 @@ All settings are environment variables (see [.env.example](./.env.example)):
 | `ENABLE_RATE_LIMIT` / `RATE_LIMIT_REQUESTS` | `True` / `100` | Inbound per-client limit on `/v1/*` |
 | `UPSTREAM_MAX_RETRIES` | `3` | Retries on 429/5xx with backoff |
 | `ENABLE_CACHE` / `MODEL_CACHE_TTL` | `True` / `300` | Response cache + TTL (s) |
+| `ALWAYS_STREAM` | `False` | Stream when `stream` is omitted; explicit `stream=false` returns JSON |
 | `ENABLE_MODEL_FALLBACK` / `MAX_MODEL_FALLBACKS` | `True` / `2` | Fail over to next-best model |
 | `CIRCUIT_BREAKER_ENABLED` / `CIRCUIT_FAILURE_THRESHOLD` | `True` / `3` | Take failing models out of rotation |
 | `MAX_INFLIGHT_REQUESTS` / `MAX_QUEUED_REQUESTS` | `32` / `64` | Concurrency gate + queue depth |
@@ -212,11 +213,12 @@ All settings are environment variables (see [.env.example](./.env.example)):
 | `REQUIRE_API_KEY` / `GATEWAY_API_KEYS` | `False` / – | Optional inbound client auth |
 | `AUTOSCALE_SEQUENTIAL` | `True` | Run sub-agents one at a time (free-tier safe) |
 | `ENABLE_PARKOUR` | `False` | Expose the explicit `parkour` virtual multi-agent model |
-| `PARKOUR_CONDUCTOR_MODEL` / `PARKOUR_SYNTHESIZER_MODEL` | `meta/llama-3.1-70b-instruct` | Models used to plan and synthesize PARKOUR runs |
+| `PARKOUR_CONDUCTOR_MODEL` / `PARKOUR_SYNTHESIZER_MODEL` | `google/gemma-4-31b-it` | Models used to plan and synthesize PARKOUR runs |
 | `PARKOUR_MAX_NODES` / `PARKOUR_MAX_DEPTH` / `PARKOUR_MAX_CONCURRENCY` | `8` / `3` / `4` | PARKOUR graph and worker bounds |
 | `PARKOUR_MAX_CALLS` / `PARKOUR_TIMEOUT_SECONDS` | `12` / `300` | PARKOUR call and wall-clock bounds |
 | `PARKOUR_MAX_CONTEXT_CHARS` / `PARKOUR_MAX_OUTPUT_CHARS` | `24000` / `24000` | PARKOUR per-node context/output bounds |
-| `PARKOUR_MAX_TOKENS` / `PARKOUR_MAX_COST_USD` | `64000` / `1.0` | PARKOUR aggregate token and estimated-cost bounds |
+| `PARKOUR_MAX_REQUEST_CONTEXT_CHARS` | `400000` | Inbound conversation retained (newest messages first) for synthesis/refinement grounding |
+| `PARKOUR_MAX_TOKENS` / `PARKOUR_MAX_COST_USD` | `1000000` / `1.0` | PARKOUR aggregate token and estimated-cost bounds |
 | `ENABLE_PARKOUR_RESEARCH` | `False` | Allow PARKOUR workers to use the built-in web-research lane |
 | `PARKOUR_RESEARCH_ENDPOINT` / `PARKOUR_RESEARCH_API_KEY` | – / – | HTTPS search-provider endpoint and key (key masked wherever surfaced) |
 | `PARKOUR_RESEARCH_MAX_SEARCHES_PER_RUN` / `..._PER_NODE` | `6` / `2` | Research search-count bounds |
@@ -225,7 +227,7 @@ All settings are environment variables (see [.env.example](./.env.example)):
 | `PARKOUR_RESEARCH_COST_PER_SEARCH_USD` / `..._MAX_COST_USD` | `0.005` / `0.1` | Estimated per-search and per-run research spend (rolled into PARKOUR cost) |
 | `PARKOUR_RESEARCH_ALLOW_DOMAINS` / `..._BLOCK_DOMAINS` | – / – | Comma-separated research domain allow/block lists (block wins) |
 | `ENABLE_PARKOUR_REFINEMENT` | `False` | Verify the PARKOUR answer and iteratively refine it under bounds |
-| `PARKOUR_VERIFIER_MODEL` | `meta/llama-3.1-70b-instruct` | Model that scores/verifies candidate answers |
+| `PARKOUR_VERIFIER_MODEL` | `google/gemma-4-31b-it` | Model that scores/verifies candidate answers |
 | `PARKOUR_REFINE_MAX_ITERATIONS` / `..._MAX_VERIFIER_CALLS` / `..._MAX_REVISION_CALLS` | `2` / `3` / `2` | Refinement loop call bounds |
 | `PARKOUR_REFINE_TIMEOUT_SECONDS` / `..._MAX_ADDED_TOKENS` / `..._MAX_ADDED_COST_USD` | `120` / `32000` / `0.5` | Added wall-clock, token, and cost bounds (rolled into PARKOUR budget) |
 | `PARKOUR_REFINE_ACCEPT_THRESHOLD` / `..._MIN_IMPROVEMENT` / `..._FEEDBACK_CHARS` | `0.8` / `0.02` / `2000` | Accept score, no-improvement margin, injected-feedback bound |
@@ -286,6 +288,9 @@ streaming progress events, but it does not provide true upstream token streaming
 for internal worker calls. It still rejects tool execution. Keep the feature
 disabled for clients that do not explicitly opt into that tradeoff.
 
+Set `ALWAYS_STREAM=True` to make the gateway return SSE when a client omits the
+`stream` field. An explicit `"stream": false` request still returns JSON.
+
 ### PARKOUR governed research lane
 
 A separate, server-owned web-research capability lets PARKOUR workers ground
@@ -295,6 +300,12 @@ answers in current sources. It is disabled by default and independent of
 needs one) to enable it. Arbitrary client-supplied `tools` are still rejected;
 only the built-in, bounded `parkour_web_search` capability is available, and
 only to server-selected research nodes.
+
+`ENABLE_PARKOUR_RESEARCH=True` by itself does not provide internet access. The
+gateway requires a server-side HTTPS search-provider endpoint. If it is missing,
+`parkour_trace` reports `research.available=false` with
+`reason=provider_endpoint_missing`, and streaming runs emit a bounded
+`research_unavailable` event.
 
 All research egress passes through one adapter that blocks private, loopback,
 link-local, and other non-public targets (SSRF protection, including after DNS

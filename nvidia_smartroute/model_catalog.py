@@ -31,7 +31,11 @@ _CODE_TASKS = [
 ]
 
 # Curated metadata for notable models (approx params in billions). Values are
-# best-effort and used for display/scoring, not billing.
+# best-effort and used for display/scoring, not billing. NIM's /models endpoint
+# carries no context-length metadata, so ``context_window`` must be curated here
+# from each model card; uncurated models get DEFAULT_CONTEXT_WINDOW.
+DEFAULT_CONTEXT_WINDOW = 32768
+
 # @spec[MODEL_DISCOVERY.md#Requirements]
 _CURATED: Dict[str, Dict[str, Any]] = {
     # Kimi / GLM ship without a size token in the ID, so curate them explicitly.
@@ -47,14 +51,18 @@ _CURATED: Dict[str, Dict[str, Any]] = {
     "nvidia/llama-3.1-nemotron-ultra-253b-v1": {"parameters_b": 253},
     "qwen/qwen3.5-397b-a17b": {"parameters_b": 397, "context_window": 128000},
     "qwen/qwen3-next-80b-a3b-instruct": {"parameters_b": 80},
-    "nvidia/llama-3.3-nemotron-super-49b-v1": {"parameters_b": 49},
-    "meta/llama-3.3-70b-instruct": {"parameters_b": 70, "context_window": 128000},
-    "meta/llama-3.1-70b-instruct": {"parameters_b": 70},
-    "meta/llama-3.1-8b-instruct": {"parameters_b": 8},
+    "nvidia/nemotron-3.5-lightning-30b-a3b": {"parameters_b": 30, "context_window": 1048576},
+    "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning": {"parameters_b": 30,
+                                                       "context_window": 262144},
+    "deepseek-ai/deepseek-v4-flash-0731": {"parameters_b": 284, "context_window": 1048576},
+    "z-ai/glm-5.3-flash": {"parameters_b": 320, "context_window": 1048576},
+    "mistralai/mistral-nemotron": {"context_window": 131072},
+    "meta/muse-glimmer-30b": {"parameters_b": 30, "context_window": 131072},
+    "google/gemma-4-31b-it": {"parameters_b": 31, "context_window": 262144},
+    "nvidia/nemotron-3-ultra-550b-a55b": {"parameters_b": 550, "context_window": 262144},
     "mistralai/mixtral-8x22b-instruct-v0.1": {"parameters_b": 141},
     "mistralai/codestral-22b-instruct-v0.1": {"parameters_b": 22},
-    "meta/llama-3.2-90b-vision-instruct": {"parameters_b": 90},
-    "meta/llama-3.2-11b-vision-instruct": {"parameters_b": 11},
+    "meta/llama-3.2-11b-vision-instruct": {"parameters_b": 11, "context_window": 131072},
 }
 
 _VISION_HINTS = ("vision", "vlm", "-vl-", "-vl8", "neva", "pixtral", "internvl", "kosmos")
@@ -84,6 +92,12 @@ def _extract_params_b(model_id: str) -> float:
 def is_embedding_model(model_id: str) -> bool:
     mid = model_id.lower()
     return any(h in mid for h in _EMBED_HINTS)
+
+
+# @spec[MODEL_DISCOVERY.md#Requirements]
+def has_curated_context_window(model_id: str) -> bool:
+    """True when the model's context window is known rather than defaulted."""
+    return "context_window" in _CURATED.get(model_id, {})
 
 
 # @spec[MODEL_DISCOVERY.md#Requirements]
@@ -134,7 +148,7 @@ def infer_capability(model_id: str) -> Dict[str, Any]:
         "supported_tasks": tasks,
         "parameters_b": float(params_b),
         "latency_ms": latency_ms,
-        "context_window": int(curated.get("context_window", 32768)),
+        "context_window": int(curated.get("context_window", DEFAULT_CONTEXT_WINDOW)),
         "quality_score": round(quality, 3),
         "reliability_score": 0.85,
         "supports_streaming": True,

@@ -17,6 +17,7 @@ from nvidia_smartroute.parkour.research import (
     domain_allowed,
     guard_url,
     mask_secret,
+    research_configuration_status,
 )
 from nvidia_smartroute.parkour.scheduler import _inject_research
 from nvidia_smartroute.parkour.planning import SubtaskSpec
@@ -300,6 +301,27 @@ def test_factory_disabled_returns_none():
 
 def test_factory_without_endpoint_returns_none():
     assert build_research_session(_settings(parkour_research_endpoint=None)) is None
+
+
+def test_research_status_explains_missing_provider():
+    status = research_configuration_status(
+        _settings(parkour_research_endpoint=None)
+    )
+    assert status == {
+        "enabled": True,
+        "available": False,
+        "reason": "provider_endpoint_missing",
+    }
+
+
+def test_direct_plan_can_opt_into_research():
+    from nvidia_smartroute.parkour.planning import build_direct_plan
+
+    plan = build_direct_plan(
+        [{"role": "user", "content": "What happened today?"}],
+        research=True,
+    )
+    assert plan.tasks[0].research is True
 
 
 def test_factory_builds_session_when_configured():

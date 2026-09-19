@@ -354,11 +354,11 @@ class ModelRegistry:
         your account has access to additional models (e.g. a dedicated code
         model), register them here to specialize routing further.
         """
-        # Nemotron Super 49B - strong reasoning, math, summarization, Q&A
-        self.models["nvidia/llama-3.3-nemotron-super-49b-v1"] = ModelCapability(
-            model_id="nvidia/llama-3.3-nemotron-super-49b-v1",
-            name="Llama-3.3-Nemotron-Super-49B",
-            provider="nvidia",
+        # Gemma 4 31B — strong general instruct (replaces EOL'd 2026-08-26 models)
+        self.models["google/gemma-4-31b-it"] = ModelCapability(
+            model_id="google/gemma-4-31b-it",
+            name="Gemma-4-31B-IT",
+            provider="google",
             version="1.0",
             supported_tasks=[
                 TaskType.REASONING,
@@ -366,29 +366,6 @@ class ModelRegistry:
                 TaskType.SUMMARIZATION,
                 TaskType.QUESTION_ANSWERING,
                 TaskType.TRANSLATION,
-                TaskType.CHAT,
-            ],
-            latency_ms=700,
-            throughput_tps=35.0,
-            quality_score=0.92,
-            reliability_score=0.9,
-            context_window=32768,
-            supports_streaming=True,
-            input_cost_per_1k=0.0009,
-            output_cost_per_1k=0.0009,
-            description="NVIDIA Nemotron Super 49B for reasoning and math",
-            tags=["general-purpose", "reasoning", "math"],
-        )
-
-        # Llama 3.1 70B - capable generalist; handles code and creative writing.
-        # (No dedicated code model is available to this account, so code tasks
-        # route here.)
-        self.models["meta/llama-3.1-70b-instruct"] = ModelCapability(
-            model_id="meta/llama-3.1-70b-instruct",
-            name="Llama-3.1-70B-Instruct",
-            provider="nvidia",
-            version="1.0",
-            supported_tasks=[
                 TaskType.CODE_GENERATION,
                 TaskType.CODE_COMPLETION,
                 TaskType.CODE_EXPLANATION,
@@ -398,53 +375,82 @@ class ModelRegistry:
             ],
             latency_ms=600,
             throughput_tps=40.0,
-            quality_score=0.88,
-            reliability_score=0.88,
-            context_window=32768,
+            quality_score=0.91,
+            reliability_score=0.90,
+            context_window=262144,
             supports_streaming=True,
             supports_function_calling=True,
-            input_cost_per_1k=0.0009,
-            output_cost_per_1k=0.0009,
-            description="Meta Llama 3.1 70B generalist for code and content",
-            tags=["general-purpose", "code", "creative"],
+            input_cost_per_1k=0.0005,
+            output_cost_per_1k=0.0005,
+            description="Google Gemma 4 31B — general-purpose instruct model",
+            tags=["general-purpose", "reasoning", "code"],
         )
 
-        # Llama 3.1 8B - fast, low-latency conversational model.
-        self.models["meta/llama-3.1-8b-instruct"] = ModelCapability(
-            model_id="meta/llama-3.1-8b-instruct",
-            name="Llama-3.1-8B-Instruct",
+        # Nemotron 3 Ultra 550B — high-capability model for complex tasks
+        self.models["nvidia/nemotron-3-ultra-550b-a55b"] = ModelCapability(
+            model_id="nvidia/nemotron-3-ultra-550b-a55b",
+            name="Nemotron-3-Ultra-550B",
             provider="nvidia",
             version="1.0",
-            supported_tasks=[TaskType.CHAT],
+            supported_tasks=[
+                TaskType.CODE_GENERATION,
+                TaskType.CODE_COMPLETION,
+                TaskType.CODE_EXPLANATION,
+                TaskType.CODE_REVIEW,
+                TaskType.CREATIVE_WRITING,
+                TaskType.REASONING,
+                TaskType.MATHEMATICS,
+                TaskType.CHAT,
+            ],
+            latency_ms=1200,
+            throughput_tps=25.0,
+            quality_score=0.95,
+            reliability_score=0.90,
+            context_window=262144,
+            supports_streaming=True,
+            supports_function_calling=True,
+            input_cost_per_1k=0.0015,
+            output_cost_per_1k=0.0015,
+            description="NVIDIA Nemotron 3 Ultra 550B for complex code and reasoning",
+            tags=["high-capability", "code", "reasoning"],
+        )
+
+        # Nemotron 3.5 Lightning 30B — fast, low-latency model
+        self.models["nvidia/nemotron-3.5-lightning-30b-a3b"] = ModelCapability(
+            model_id="nvidia/nemotron-3.5-lightning-30b-a3b",
+            name="Nemotron-3.5-Lightning-30B",
+            provider="nvidia",
+            version="1.0",
+            supported_tasks=[TaskType.CHAT, TaskType.SUMMARIZATION],
             latency_ms=250,
             throughput_tps=90.0,
-            quality_score=0.80,
-            reliability_score=0.9,
-            context_window=32768,
+            quality_score=0.82,
+            reliability_score=0.90,
+            context_window=1048576,
             supports_streaming=True,
             input_cost_per_1k=0.0002,
             output_cost_per_1k=0.0002,
-            description="Meta Llama 3.1 8B for fast conversational responses",
+            description="NVIDIA Nemotron 3.5 Lightning 30B for fast responses",
             tags=["fast", "chat", "lightweight"],
         )
 
-        # Llama 3.2 90B Vision - multimodal image understanding
-        self.models["meta/llama-3.2-90b-vision-instruct"] = ModelCapability(
-            model_id="meta/llama-3.2-90b-vision-instruct",
-            name="Llama-3.2-90B-Vision-Instruct",
-            provider="nvidia",
+        # Llama 3.2 11B Vision — multimodal image understanding
+        self.models["meta/llama-3.2-11b-vision-instruct"] = ModelCapability(
+            model_id="meta/llama-3.2-11b-vision-instruct",
+            name="Llama-3.2-11B-Vision-Instruct",
+            provider="meta",
             version="1.0",
             supported_tasks=[TaskType.VISION],
-            latency_ms=1200,
-            throughput_tps=20.0,
-            quality_score=0.87,
+            latency_ms=800,
+            throughput_tps=30.0,
+            quality_score=0.84,
             reliability_score=0.85,
-            context_window=32768,
+            context_window=131072,
             supports_streaming=True,
             supports_vision=True,
-            input_cost_per_1k=0.0011,
-            output_cost_per_1k=0.0011,
-            description="Meta Llama 3.2 90B Vision for image understanding",
+            input_cost_per_1k=0.0005,
+            output_cost_per_1k=0.0005,
+            description="Meta Llama 3.2 11B Vision for image understanding",
             tags=["vision", "multimodal", "image-analysis"],
         )
 

@@ -19,7 +19,11 @@ from .refinement import (
     refinement_telemetry,
     run_refinement,
 )
-from .research import ResearchSession, build_research_session
+from .research import (
+    ResearchSession,
+    build_research_session,
+    research_configuration_status,
+)
 from .scheduler import (
     DagScheduler,
     NodeResult,
@@ -278,11 +282,17 @@ async def _refine(
     )
 
 
-def _request_context(messages: list, max_chars: int = 8_000) -> str:
-    """Render bounded JSON lines that retain each inbound message's role."""
+def _request_context(messages: list, max_chars: Optional[int] = None) -> str:
+    """Render bounded JSON lines that retain each inbound message's role.
+
+    When the conversation exceeds the bound, the newest messages are kept so
+    the current request is never the part that gets dropped.
+    """
+    if max_chars is None:
+        max_chars = settings.parkour_max_request_context_chars
     lines = []
     remaining = max_chars
-    for message in messages:
+    for message in reversed(messages):
         role = str(message.get("role", "unknown"))
         content = message.get("content", "")
         if not isinstance(content, str):
@@ -301,7 +311,7 @@ def _request_context(messages: list, max_chars: int = 8_000) -> str:
         remaining -= len(payload) + 1
         if remaining <= 0:
             break
-    return "\n".join(lines)
+    return "\n".join(reversed(lines))
 
 
 # @spec[PARKOUR.md#Requirements]
@@ -320,7 +330,13 @@ async def run_parkour(
     # @spec[PARKOUR_RESEARCH.md#Requirements]
     # None unless ENABLE_PARKOUR_RESEARCH is set and a provider is configured.
     research = build_research_session(settings)
-    direct = build_direct_plan(messages)
+    research_status = research_configuration_status(settings)
+    if research_status["enabled"] and not research_status["available"]:
+        await _emit(progress, {
+            "type": "research_unavailable",
+            "reason": research_status["reason"],
+        })
+    direct = build_direct_plan(messages, research=research is not None)
     request_context = _request_context(messages)
     direct_task = direct.tasks[0]
 
@@ -347,7 +363,7 @@ async def run_parkour(
     if not should_decompose(messages):
         await _emit(progress, {"type": "direct_plan_selected"})
         result = await engine.execute(direct, worker, synthesizer)
-        result = _with_research(result, research)
+        result = _with_research(result, research, research_status)
         result = await _refine(
             result, request_context, progress, upstream_budget
         )
@@ -381,7 +397,7 @@ async def run_parkour(
         synthesizer,
         conductor,
     )
-    result = _with_research(result, research)
+    result = _with_research(result, research, research_status)
     result = await _refine(result, request_context, progress, upstream_budget)
     return _with_upstream_summary(result, upstream_budget)
 
@@ -400,12 +416,17 @@ def _with_upstream_summary(
 
 # @spec[PARKOUR_RESEARCH.md#Requirements]
 def _with_research(
-    result: EngineResult, research: Optional[ResearchSession]
+    result: EngineResult,
+    research: Optional[ResearchSession],
+    status: Dict[str, Any],
 ) -> EngineResult:
     """Fold research spend into the PARKOUR total and attach a bounded summary."""
-    if research is None or research.searches == 0:
+    if research is None:
+        if status["enabled"]:
+            return replace(result, research=status)
         return result
     summary = {
+        **status,
         "searches": research.searches,
         "bytes_retained": research.bytes_retained,
         "cost_usd": round(research.cost_usd, 8),

@@ -271,6 +271,7 @@ def should_decompose(messages: Iterable[Mapping[str, Any]]) -> bool:
 def build_direct_plan(
     messages: Iterable[Mapping[str, Any]],
     task_type: TaskType = TaskType.CHAT,
+    research: bool = False,
 ) -> ExecutionPlan:
     """Build the single-worker, no-synthesis plan used for simple requests."""
     prompt = _message_transcript(messages)
@@ -285,6 +286,7 @@ def build_direct_plan(
                 system_prompt="Answer the user's request directly and accurately.",
                 user_prompt=prompt,
                 dependencies=[],
+                research=research,
             )
         ],
         synthesis_instructions=None,

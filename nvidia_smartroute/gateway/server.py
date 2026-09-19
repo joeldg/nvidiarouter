@@ -188,6 +188,14 @@ async def _stream_parkour(body: dict, request_id: str) -> AsyncGenerator[str, No
         yield "data: [DONE]\n\n"
 
 
+# @spec[GATEWAY_API.md#Requirements]
+def _stream_requested(body: dict) -> bool:
+    """Resolve client streaming intent with the server default as fallback."""
+    if "stream" in body:
+        return bool(body["stream"])
+    return settings.always_stream
+
+
 # @spec[PARKOUR.md#Requirements]
 async def _handle_parkour(body: dict, request_id: str):
     """Validate and execute an explicitly selected PARKOUR request."""
@@ -205,7 +213,7 @@ async def _handle_parkour(body: dict, request_id: str):
                                "type": "invalid_request_error",
                                "code": "parkour_tools_unsupported"}},
         )
-    if body.get("stream"):
+    if _stream_requested(body):
         return StreamingResponse(
             _stream_parkour(body, request_id),
             media_type="text/event-stream",
@@ -766,7 +774,7 @@ async def chat_completions(request: Request, background_tasks: BackgroundTasks):
         body = await request.json()
         messages = body.get("messages", [])
         model = body.get("model")  # Optional model override
-        stream = body.get("stream", False)
+        stream = _stream_requested(body)
         max_tokens = body.get("max_tokens")
         temperature = body.get("temperature")
         # Session affinity key: explicit X-Session-Id header, else the OpenAI
@@ -1179,7 +1187,18 @@ async def list_models(source: str = "router"):
     # Virtual models are explicit local execution strategies. Keep them out of
     # ModelRegistry so routing, fallback, recommendations, and affinity cannot
     # select one as though it were an upstream NIM model.
-    data.extend(list_virtual_models(settings, created))
+    # PARKOUR can only accept what both its conductor and synthesizer accept.
+    parkour_windows = [
+        m.context_window
+        for m in (
+            router.model_registry.get_model(settings.parkour_conductor_model),
+            router.model_registry.get_model(settings.parkour_synthesizer_model),
+        )
+        if m is not None
+    ]
+    data.extend(list_virtual_models(
+        settings, created, min(parkour_windows) if parkour_windows else None
+    ))
     return {"object": "list", "data": data}
 
 

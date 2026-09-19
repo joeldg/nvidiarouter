@@ -117,6 +117,27 @@ def test_parkour_streams_progress_events_and_final_answer(monkeypatch):
     assert response.text.rstrip().endswith("data: [DONE]")
 
 
+def test_always_stream_applies_only_when_stream_is_omitted(monkeypatch):
+    import nvidia_smartroute.gateway.server as srv
+
+    async def run(messages, progress=None):
+        return _result()
+
+    monkeypatch.setattr(srv.settings, "enable_parkour", True)
+    monkeypatch.setattr(srv.settings, "always_stream", True)
+    monkeypatch.setattr(srv, "run_parkour", run)
+    client = TestClient(srv.app)
+    common = {"model": "parkour", "messages": [{"role": "user", "content": "hi"}]}
+
+    defaulted = client.post("/v1/chat/completions", json=common)
+    explicit_json = client.post(
+        "/v1/chat/completions", json={**common, "stream": False}
+    )
+
+    assert defaulted.headers["content-type"].startswith("text/event-stream")
+    assert explicit_json.headers["content-type"].startswith("application/json")
+
+
 def test_parkour_trace_is_absent_by_default(monkeypatch):
     import nvidia_smartroute.gateway.server as srv
 

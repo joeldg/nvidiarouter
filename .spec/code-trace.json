@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-10T20:14:27.125Z",
+  "generated_at": "2026-07-10T22:30:38.135Z",
   "root": "nvidiarouter",
   "specs_dir": "specs",
   "spec_count": 22,
-  "entity_count": 1066,
+  "entity_count": 1075,
   "links": [
     {
       "entity_id": "code:class:00ecb5aa5fe7b787",
@@ -4729,6 +4729,72 @@
       "entity_id": "code:function:36787dd413c1f095",
       "entity_name": "run",
       "entity_kind": "function",
+      "spec_filename": "GATEWAY_API.md",
+      "confidence": 0.95,
+      "reasons": [
+        "entity name appears in spec",
+        "matched tokens: run, def, run, messages, progress"
+      ]
+    },
+    {
+      "entity_id": "code:function:36787dd413c1f095",
+      "entity_name": "run",
+      "entity_kind": "function",
+      "spec_filename": "IMPLEMENTATION_EVIDENCE.md",
+      "confidence": 0.95,
+      "reasons": [
+        "entity name appears in spec",
+        "matched tokens: run, def, run, messages"
+      ]
+    },
+    {
+      "entity_id": "code:function:36787dd413c1f095",
+      "entity_name": "run",
+      "entity_kind": "function",
+      "spec_filename": "PARKOUR_ENSEMBLE.md",
+      "confidence": 0.95,
+      "reasons": [
+        "entity name appears in spec",
+        "matched tokens: run, async, def, run, progress"
+      ]
+    },
+    {
+      "entity_id": "code:function:36787dd413c1f095",
+      "entity_name": "run",
+      "entity_kind": "function",
+      "spec_filename": "PARKOUR_REFINEMENT.md",
+      "confidence": 0.95,
+      "reasons": [
+        "entity name appears in spec",
+        "matched tokens: run, def, run, progress"
+      ]
+    },
+    {
+      "entity_id": "code:function:36787dd413c1f095",
+      "entity_name": "run",
+      "entity_kind": "function",
+      "spec_filename": "PARKOUR_RESEARCH.md",
+      "confidence": 0.95,
+      "reasons": [
+        "entity name appears in spec",
+        "matched tokens: run, def, run, progress"
+      ]
+    },
+    {
+      "entity_id": "code:function:36787dd413c1f095",
+      "entity_name": "run",
+      "entity_kind": "function",
+      "spec_filename": "PARKOUR.md",
+      "confidence": 0.95,
+      "reasons": [
+        "entity name appears in spec",
+        "matched tokens: run, async, def, run, progress"
+      ]
+    },
+    {
+      "entity_id": "code:function:36787dd413c1f095",
+      "entity_name": "run",
+      "entity_kind": "function",
       "spec_filename": "OBSERVABILITY.md",
       "confidence": 0.91,
       "reasons": [
@@ -4756,6 +4822,61 @@
       "reasons": [
         "entity name appears in spec",
         "matched tokens: run, def, run"
+      ]
+    },
+    {
+      "entity_id": "code:function:36787dd413c1f095",
+      "entity_name": "run",
+      "entity_kind": "function",
+      "spec_filename": "OBSERVABILITY.md",
+      "confidence": 0.91,
+      "reasons": [
+        "entity name appears in spec",
+        "matched tokens: run, def, run"
+      ]
+    },
+    {
+      "entity_id": "code:function:36787dd413c1f095",
+      "entity_name": "run",
+      "entity_kind": "function",
+      "spec_filename": "PROJECT_PROFILE.md",
+      "confidence": 0.91,
+      "reasons": [
+        "entity name appears in spec",
+        "matched tokens: run, def, run"
+      ]
+    },
+    {
+      "entity_id": "code:function:36787dd413c1f095",
+      "entity_name": "run",
+      "entity_kind": "function",
+      "spec_filename": "SDD_OPERATING_MODEL.md",
+      "confidence": 0.91,
+      "reasons": [
+        "entity name appears in spec",
+        "matched tokens: run, def, run"
+      ]
+    },
+    {
+      "entity_id": "code:function:36787dd413c1f095",
+      "entity_name": "run",
+      "entity_kind": "function",
+      "spec_filename": "RECOMMENDATION.md",
+      "confidence": 0.79,
+      "reasons": [
+        "entity name appears in spec",
+        "matched tokens: run, run"
+      ]
+    },
+    {
+      "entity_id": "code:function:36787dd413c1f095",
+      "entity_name": "run",
+      "entity_kind": "function",
+      "spec_filename": "TRACEABILITY_AND_OBSERVABILITY.md",
+      "confidence": 0.79,
+      "reasons": [
+        "entity name appears in spec",
+        "matched tokens: run, run"
       ]
     },
     {
@@ -5904,6 +6025,17 @@
       "confidence": 0.59,
       "reasons": [
         "matched tokens: async, def"
+      ]
+    },
+    {
+      "entity_id": "code:function:4c0e361e2387a2db",
+      "entity_name": "_stream_requested",
+      "entity_kind": "function",
+      "spec_filename": "GATEWAY_API.md",
+      "confidence": 1,
+      "reasons": [
+        "explicit @spec annotation",
+        "section: Requirements"
       ]
     },
     {
@@ -16546,6 +16678,17 @@
       ]
     },
     {
+      "entity_id": "code:function:c7b667fdfba37acc",
+      "entity_name": "research_configuration_status",
+      "entity_kind": "function",
+      "spec_filename": "PARKOUR_RESEARCH.md",
+      "confidence": 1,
+      "reasons": [
+        "explicit @spec annotation",
+        "section: Requirements"
+      ]
+    },
+    {
       "entity_id": "code:function:c98141c1e6467bec",
       "entity_name": "health_check",
       "entity_kind": "function",
@@ -17313,6 +17456,66 @@
       "confidence": 0.59,
       "reasons": [
         "matched tokens: def, model"
+      ]
+    },
+    {
+      "entity_id": "code:function:cf56c34fe9056f24",
+      "entity_name": "test_config_reads_always_stream",
+      "entity_kind": "function",
+      "spec_filename": "COST.md",
+      "confidence": 0.59,
+      "reasons": [
+        "matched tokens: def, tests/test_features.py"
+      ]
+    },
+    {
+      "entity_id": "code:function:cf56c34fe9056f24",
+      "entity_name": "test_config_reads_always_stream",
+      "entity_kind": "function",
+      "spec_filename": "GATEWAY_API.md",
+      "confidence": 0.59,
+      "reasons": [
+        "matched tokens: def, tests/test_features.py"
+      ]
+    },
+    {
+      "entity_id": "code:function:cf56c34fe9056f24",
+      "entity_name": "test_config_reads_always_stream",
+      "entity_kind": "function",
+      "spec_filename": "MODEL_DISCOVERY.md",
+      "confidence": 0.59,
+      "reasons": [
+        "matched tokens: def, tests/test_features.py"
+      ]
+    },
+    {
+      "entity_id": "code:function:cf56c34fe9056f24",
+      "entity_name": "test_config_reads_always_stream",
+      "entity_kind": "function",
+      "spec_filename": "OBSERVABILITY.md",
+      "confidence": 0.59,
+      "reasons": [
+        "matched tokens: def, tests/test_features.py"
+      ]
+    },
+    {
+      "entity_id": "code:function:cf56c34fe9056f24",
+      "entity_name": "test_config_reads_always_stream",
+      "entity_kind": "function",
+      "spec_filename": "ROUTING.md",
+      "confidence": 0.59,
+      "reasons": [
+        "matched tokens: def, tests/test_features.py"
+      ]
+    },
+    {
+      "entity_id": "code:function:cf56c34fe9056f24",
+      "entity_name": "test_config_reads_always_stream",
+      "entity_kind": "function",
+      "spec_filename": "SECURITY_AND_KEYS.md",
+      "confidence": 0.59,
+      "reasons": [
+        "matched tokens: def, tests/test_features.py"
       ]
     },
     {
@@ -35840,7 +36043,7 @@
       "path": "nvidia_smartroute/parkour/service.py",
       "name": "_conductor_prompt",
       "signature": "def _conductor_prompt(research_available: bool, panel_available: bool) -> str:",
-      "start_line": 62
+      "start_line": 66
     },
     {
       "id": "code:class:eea73553a192b637",
@@ -36059,12 +36262,20 @@
       "start_line": 78
     },
     {
+      "id": "code:function:630449525dbe7f45",
+      "kind": "function",
+      "path": "tests/test_parkour_gateway.py",
+      "name": "test_always_stream_applies_only_when_stream_is_omitted",
+      "signature": "def test_always_stream_applies_only_when_stream_is_omitted(monkeypatch):",
+      "start_line": 120
+    },
+    {
       "id": "code:function:202adb4ef2231666",
       "kind": "function",
       "path": "tests/test_parkour_gateway.py",
       "name": "test_parkour_trace_is_absent_by_default",
       "signature": "def test_parkour_trace_is_absent_by_default(monkeypatch):",
-      "start_line": 120
+      "start_line": 141
     },
     {
       "id": "code:function:84c2945a446c9826",
@@ -36072,7 +36283,7 @@
       "path": "tests/test_parkour_gateway.py",
       "name": "test_openai_client_base_url_must_include_v1",
       "signature": "def test_openai_client_base_url_must_include_v1():",
-      "start_line": 135
+      "start_line": 156
     },
     {
       "id": "code:function:b2534d6622468c0a",
@@ -36136,7 +36347,7 @@
       "path": "tests/test_parkour_research.py",
       "name": "FakeProvider",
       "signature": "class FakeProvider:",
-      "start_line": 46
+      "start_line": 47
     },
     {
       "id": "code:function:89eb96dbe079d074",
@@ -36144,7 +36355,7 @@
       "path": "tests/test_parkour_research.py",
       "name": "test_guard_url_blocks_non_public_addresses",
       "signature": "def test_guard_url_blocks_non_public_addresses(ip):",
-      "start_line": 83
+      "start_line": 84
     },
     {
       "id": "code:function:07bbbae5258e2c18",
@@ -36152,7 +36363,7 @@
       "path": "tests/test_parkour_research.py",
       "name": "test_guard_url_allows_public_host",
       "signature": "def test_guard_url_allows_public_host():",
-      "start_line": 89
+      "start_line": 90
     },
     {
       "id": "code:function:2d3bd8144073ed03",
@@ -36160,7 +36371,7 @@
       "path": "tests/test_parkour_research.py",
       "name": "test_guard_url_blocks_dns_rebinding_to_loopback",
       "signature": "def test_guard_url_blocks_dns_rebinding_to_loopback():",
-      "start_line": 93
+      "start_line": 94
     },
     {
       "id": "code:function:33c02a7bea955519",
@@ -36168,7 +36379,7 @@
       "path": "tests/test_parkour_research.py",
       "name": "test_domain_allow_block_policy",
       "signature": "def test_domain_allow_block_policy():",
-      "start_line": 101
+      "start_line": 102
     },
     {
       "id": "code:function:fb8fe43de49e47e5",
@@ -36176,7 +36387,7 @@
       "path": "tests/test_parkour_research.py",
       "name": "test_guard_url_enforces_allow_and_block",
       "signature": "def test_guard_url_enforces_allow_and_block():",
-      "start_line": 109
+      "start_line": 110
     },
     {
       "id": "code:function:08cc8199aba9d0b9",
@@ -36184,7 +36395,7 @@
       "path": "tests/test_parkour_research.py",
       "name": "test_mask_secret",
       "signature": "def test_mask_secret():",
-      "start_line": 212
+      "start_line": 213
     },
     {
       "id": "code:function:9899a1754ab021d9",
@@ -36192,7 +36403,7 @@
       "path": "tests/test_parkour_research.py",
       "name": "test_factory_disabled_returns_none",
       "signature": "def test_factory_disabled_returns_none():",
-      "start_line": 297
+      "start_line": 298
     },
     {
       "id": "code:function:9a7c90d867df7c9e",
@@ -36200,7 +36411,23 @@
       "path": "tests/test_parkour_research.py",
       "name": "test_factory_without_endpoint_returns_none",
       "signature": "def test_factory_without_endpoint_returns_none():",
-      "start_line": 301
+      "start_line": 302
+    },
+    {
+      "id": "code:function:f81b977803ec07f6",
+      "kind": "function",
+      "path": "tests/test_parkour_research.py",
+      "name": "test_research_status_explains_missing_provider",
+      "signature": "def test_research_status_explains_missing_provider():",
+      "start_line": 306
+    },
+    {
+      "id": "code:function:5167f5b847355a9d",
+      "kind": "function",
+      "path": "tests/test_parkour_research.py",
+      "name": "test_direct_plan_can_opt_into_research",
+      "signature": "def test_direct_plan_can_opt_into_research():",
+      "start_line": 317
     },
     {
       "id": "code:function:d73838c8d93c0363",
@@ -36208,7 +36435,7 @@
       "path": "tests/test_parkour_research.py",
       "name": "test_factory_builds_session_when_configured",
       "signature": "def test_factory_builds_session_when_configured():",
-      "start_line": 305
+      "start_line": 327
     },
     {
       "id": "code:function:069966b2900f5a28",
@@ -36216,7 +36443,7 @@
       "path": "tests/test_parkour_research.py",
       "name": "test_client_tools_rejected_even_with_research_enabled",
       "signature": "def test_client_tools_rejected_even_with_research_enabled(monkeypatch):",
-      "start_line": 352
+      "start_line": 374
     },
     {
       "id": "code:function:5187d88897ef7f03",
@@ -36381,26 +36608,26 @@
   ],
   "aliases": [],
   "coverage": {
-    "governed_entity_count": 642,
-    "linked_entity_count": 553,
-    "unlinked_entity_count": 89,
-    "coverage_ratio": 0.8614,
+    "governed_entity_count": 649,
+    "linked_entity_count": 557,
+    "unlinked_entity_count": 92,
+    "coverage_ratio": 0.8582,
     "linked_by_kind": {
       "class": 55,
       "method": 154,
-      "function": 333,
+      "function": 337,
       "route": 11
     },
     "unlinked_by_kind": {
       "class": 25,
-      "function": 64
+      "function": 67
     }
   },
   "drift": {
-    "score": 0.1386,
+    "score": 0.1418,
     "severity": "low",
     "signals": [
-      "89 of 642 governable code entities have no local spec link",
+      "92 of 649 governable code entities have no local spec link",
       "22 local spec documents scanned"
     ]
   },

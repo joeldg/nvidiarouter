@@ -37,6 +37,21 @@ def test_request_context_retains_roles_and_bounds():
     assert len(context) <= 200
 
 
+def test_request_context_keeps_newest_messages_when_over_bound():
+    from nvidia_smartroute.parkour.service import _request_context
+
+    context = _request_context([
+        {"role": "user", "content": "old " * 100},
+        {"role": "assistant", "content": "older answer"},
+        {"role": "user", "content": "latest question"},
+    ], max_chars=120)
+
+    decoded = [json.loads(line) for line in context.splitlines()]
+    assert decoded[-1] == {"role": "user", "content": "latest question"}
+    assert decoded[-2] == {"role": "assistant", "content": "older answer"}
+    assert len(context) <= 120
+
+
 @pytest.mark.asyncio
 async def test_direct_run_passes_original_role_sequence(monkeypatch):
     import nvidia_smartroute.parkour.service as service

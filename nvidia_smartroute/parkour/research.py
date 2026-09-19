@@ -557,3 +557,17 @@ def build_research_session(
         telemetry=telemetry if telemetry is not None else research_telemetry,
         api_key=api_key,
     )
+
+
+# @spec[PARKOUR_RESEARCH.md#Requirements]
+def research_configuration_status(settings: Any) -> Dict[str, Any]:
+    """Return a redacted operator-facing status for the research lane."""
+    if not getattr(settings, "enable_parkour_research", False):
+        return {"enabled": False, "available": False, "reason": "disabled"}
+    if not getattr(settings, "parkour_research_endpoint", None):
+        return {
+            "enabled": True,
+            "available": False,
+            "reason": "provider_endpoint_missing",
+        }
+    return {"enabled": True, "available": True}

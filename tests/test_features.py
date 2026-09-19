@@ -97,6 +97,11 @@ def test_config_reads_short_env_var_names(monkeypatch):
     assert s.cors_origins == ["https://a.com", "https://b.com"]
 
 
+def test_config_reads_always_stream(monkeypatch):
+    monkeypatch.setenv("ALWAYS_STREAM", "true")
+    assert Settings(_env_file=None).always_stream is True
+
+
 # --- Autoscale engine -------------------------------------------------------
 
 def test_should_scale_detects_multistep_code_task():
@@ -610,6 +615,15 @@ def test_models_endpoint_includes_enabled_parkour(monkeypatch):
     assert parkour["model_type"] == "virtual"
     assert parkour["execution_strategy"] == "multi_agent_dag"
     assert parkour["supports_streaming"] is True
+    # Advertised window is the smaller of the conductor/synthesizer windows.
+    registry = srv.router.model_registry
+    expected = min(
+        registry.get_model(m).context_window
+        for m in (srv.settings.parkour_conductor_model,
+                  srv.settings.parkour_synthesizer_model)
+        if registry.get_model(m) is not None
+    )
+    assert parkour["context_window"] == expected
     # A virtual execution strategy must never become a routing candidate.
     assert "parkour" not in srv.router.model_registry.models
 
@@ -639,7 +653,8 @@ def test_parkour_settings_are_bounded_and_default_off(monkeypatch):
     assert settings.parkour_max_concurrency == 4
     assert settings.parkour_max_calls == 12
     assert settings.parkour_timeout_seconds == 300
-    assert settings.parkour_max_tokens == 64_000
+    assert settings.parkour_max_tokens == 1_000_000
+    assert settings.parkour_max_request_context_chars == 400_000
     assert settings.parkour_max_cost_usd == 1.0
 
     monkeypatch.setenv("PARKOUR_MAX_NODES", "0")
@@ -1014,11 +1029,11 @@ def test_cost_aware_routing_prefers_cheaper(monkeypatch):
     # Cost ignored -> highest-quality chat model wins.
     monkeypatch.setattr(rmod.settings, "cost_weight", 0.0)
     assert r.model_registry.select_best_model(TaskType.CHAT).model_id == \
-        "nvidia/llama-3.3-nemotron-super-49b-v1"
+        "google/gemma-4-31b-it"
     # Strong cost weight -> cheapest chat model wins.
     monkeypatch.setattr(rmod.settings, "cost_weight", 1.0)
     assert r.model_registry.select_best_model(TaskType.CHAT).model_id == \
-        "meta/llama-3.1-8b-instruct"
+        "nvidia/nemotron-3.5-lightning-30b-a3b"
 
 
 # --- Adaptive routing (bandit) --------------------------------------------
@@ -1111,16 +1126,27 @@ def test_infer_capability_curated_and_inferred():
     # Big models whose ID carries a size token infer correctly without curation.
     assert infer_capability("mistralai/mistral-large-3-675b-instruct-2512")["parameters_b"] == 675
 
-    vision = infer_capability("meta/llama-3.2-90b-vision-instruct")
+    vision = infer_capability("meta/llama-3.2-11b-vision-instruct")
     assert vision["supports_vision"] is True
     assert vision["supported_tasks"] == [TaskType.VISION]
-    assert vision["parameters_b"] == 90  # extracted from "90b"
+    assert vision["parameters_b"] == 11  # extracted from "11b"
 
     coder = infer_capability("qwen/qwen2.5-coder-32b-instruct")
     assert TaskType.CODE_GENERATION in coder["supported_tasks"]
     assert coder["parameters_b"] == 32
 
     assert is_embedding_model("nvidia/nv-embedqa-e5-v5") is True
+
+    # NIM publishes no context length: curated models carry the model-card
+    # window, and unknown models fall back to the flagged default.
+    from nvidia_smartroute.model_catalog import (
+        DEFAULT_CONTEXT_WINDOW,
+        has_curated_context_window,
+    )
+    assert infer_capability("google/gemma-4-31b-it")["context_window"] == 262144
+    assert has_curated_context_window("google/gemma-4-31b-it") is True
+    assert infer_capability("acme/unknown-7b")["context_window"] == DEFAULT_CONTEXT_WINDOW
+    assert has_curated_context_window("acme/unknown-7b") is False
 
     # Large general models also handle code (so code tasks have a home).
     big = infer_capability("mistralai/mistral-large-3-675b-instruct-2512")
@@ -1135,7 +1161,7 @@ def test_is_routable_excludes_specialized_models():
     from nvidia_smartroute.model_catalog import is_routable
 
     assert is_routable("moonshotai/kimi-k2.6") is True
-    assert is_routable("meta/llama-3.1-70b-instruct") is True
+    assert is_routable("google/gemma-4-31b-it") is True
     # Guardrails, safety/PII classifiers, reward, embeddings, image-gen: excluded.
     for mid in [
         "meta/llama-guard-4-12b",
@@ -1152,7 +1178,7 @@ def test_capability_serialize_roundtrip():
     from nvidia_smartroute.discovery import serialize, deserialize
     from nvidia_smartroute.model_catalog import infer_capability
 
-    cap = deserialize(infer_capability("meta/llama-3.1-70b-instruct"))
+    cap = deserialize(infer_capability("google/gemma-4-31b-it"))
     again = deserialize(serialize(cap))
     assert again.model_id == cap.model_id
     assert again.supported_tasks == cap.supported_tasks
@@ -1164,12 +1190,12 @@ def test_discover_probes_and_filters(monkeypatch):
 
     monkeypatch.setattr(disc, "fetch_catalog", lambda base, key: [
         "moonshotai/kimi-k2-instruct",
-        "meta/llama-3.1-8b-instruct",
+        "nvidia/nemotron-3.5-lightning-30b-a3b",
         "nvidia/nv-embedqa-e5-v5",  # embedding -> filtered out
         "some/broken-model",
     ])
     # kimi + llama servable; broken one not.
-    servable = {"moonshotai/kimi-k2-instruct", "meta/llama-3.1-8b-instruct"}
+    servable = {"moonshotai/kimi-k2-instruct", "nvidia/nemotron-3.5-lightning-30b-a3b"}
     monkeypatch.setattr(disc, "probe_servable", lambda base, key, mid: mid in servable)
 
     caps, report = disc.discover("http://x", "k")
@@ -1185,11 +1211,11 @@ def test_apply_benchmark_updates_latency_and_throughput():
 
     caps = [
         deserialize(infer_capability("moonshotai/kimi-k2.6")),
-        deserialize(infer_capability("meta/llama-3.1-8b-instruct")),
+        deserialize(infer_capability("nvidia/nemotron-3.5-lightning-30b-a3b")),
     ]
     results = {
         "moonshotai/kimi-k2.6": {"ok": True, "p50_ms": 1255.0, "tps": 31.5},
-        "meta/llama-3.1-8b-instruct": {"ok": False, "p50_ms": 0.0, "tps": 0.0},  # skipped
+        "nvidia/nemotron-3.5-lightning-30b-a3b": {"ok": False, "p50_ms": 0.0, "tps": 0.0},  # skipped
         "unknown/model": {"ok": True, "p50_ms": 100.0, "tps": 90.0},  # not present
     }
     updated = apply_benchmark(caps, results)
@@ -1211,7 +1237,7 @@ def test_registry_loads_discovered_file(tmp_path, monkeypatch):
 
     reg = ModelRegistry()
     assert "moonshotai/kimi-k2-instruct" in reg.models  # discovered model registered
-    assert "meta/llama-3.1-8b-instruct" in reg.models   # defaults still present
+    assert "nvidia/nemotron-3.5-lightning-30b-a3b" in reg.models   # defaults still present
 
 
 # --- Web dashboard + playground -------------------------------------------
