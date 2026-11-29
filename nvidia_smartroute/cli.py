@@ -553,7 +553,11 @@ def discover(  # noqa: C901
     from rich.table import Table
 
     from nvidia_smartroute import discovery
-    from nvidia_smartroute.model_catalog import is_routable, rank_by_capability
+    from nvidia_smartroute.model_catalog import (
+        has_curated_context_window,
+        is_routable,
+        rank_by_capability,
+    )
 
     # Throttle to stay under the per-key rate limit (with a little headroom).
     if delay < 0:
@@ -608,14 +612,26 @@ def discover(  # noqa: C901
     table = Table(title=f"{len(caps)} servable models", show_header=True, header_style="bold")
     table.add_column("Model")
     table.add_column("Params (B)", justify="right")
+    table.add_column("Context", justify="right")
     table.add_column("Tasks")
+    guessed = []
     for p in profiles:
         params = f"{p['parameters_b']:.0f}" if p["parameters_b"] else "?"
         tasks = ", ".join(p["supported_tasks"][:3])
         if len(p["supported_tasks"]) > 3:
             tasks += ", …"
-        table.add_row(p["model_id"], params, tasks)
+        context = f"{p['context_window']:,}"
+        if not has_curated_context_window(p["model_id"]):
+            context += " [yellow]?[/yellow]"
+            guessed.append(p["model_id"])
+        table.add_row(p["model_id"], params, context, tasks)
     console.print(table)
+    if guessed:
+        console.print(
+            f"[yellow]? {len(guessed)} model(s) use the default context window "
+            "because NIM does not publish one; add them to _CURATED in "
+            "model_catalog.py with the model card's value.[/yellow]"
+        )
     console.print(
         f"\n[green]Saved {len(caps)} models to {output}. "
         f"Restart the gateway to route across them.[/green]"
@@ -721,12 +737,12 @@ def benchmark(  # noqa: C901
     table.add_column("OK", justify="right")
     table.add_column("p50 ms", justify="right")
     table.add_column("tok/s", justify="right")
-    for r in rows:
-        params = f"{r['params']:.0f}" if r["params"] else "?"
+    for row in rows:
+        params = f"{row['params']:.0f}" if row["params"] else "?"
         table.add_row(
-            r["model"], params, f"{r['ok']}/{per_model}",
-            f"{r['p50_ms']:.0f}" if r["p50_ms"] else "-",
-            f"{r['tps']}" if r["tps"] else "-",
+            row["model"], params, f"{row['ok']}/{per_model}",
+            f"{row['p50_ms']:.0f}" if row["p50_ms"] else "-",
+            f"{row['tps']}" if row["tps"] else "-",
         )
     console.print(table)
     winners = [r for r in rows if r["ok"] == per_model and r["tps"]]

@@ -23,7 +23,10 @@ fastest capable models.
 3. Each servable model MUST be enriched into a capability profile: parameter
    count, supported tasks, vision/function-calling flags, context window, and a
    size-based latency prior. Curated metadata MAY override inference for named
-   models; unknown IDs MUST fall back to pattern inference.
+   models; unknown IDs MUST fall back to pattern inference. Because the NIM
+   catalog carries no context-length metadata, context windows MUST come from
+   curated model-card values, and `discover` MUST flag every model whose window
+   fell back to the default.
 4. Capable general models (≥7B) MUST advertise code tasks so code requests have
    a home once discovery overrides the built-in defaults.
 5. Discovered profiles MUST be persisted to `models_file` and loaded by the

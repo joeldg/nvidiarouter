@@ -103,11 +103,12 @@ Example output:
 
 ```
 Model leaderboard (fastest first)
-  nvidia/nemotron-3-super-120b   120B   683ms   70.3 tok/s
-  mistralai/mistral-large-3-675b 675B   740ms   64.8 tok/s
-  z-ai/glm-5.2                   355B  1420ms   32.7 tok/s
-  moonshotai/kimi-k2.6          1000B  1255ms   31.5 tok/s
-Fastest reliable model: nvidia/nemotron-3-super-120b (120B, 70.3 tok/s)
+  nvidia/nemotron-3.5-lightning-30b-a3b    30B   325ms  126.9 tok/s
+  nvidia/nemotron-3.5-super-vl-120b-a12b  120B   409ms  110.0 tok/s
+  nvidia/nemotron-3-ultra-550b-a55b       550B   911ms   53.2 tok/s
+  minimaxai/minimax-m3.1-flash            428B  1487ms   32.2 tok/s
+  moonshotai/kimi-k3.1-pro               2800B 34122ms    1.4 tok/s
+Fastest reliable model: nvidia/nemotron-3.5-lightning-30b-a3b (30B, 126.9 tok/s)
 ```
 
 ### Watch it under load
@@ -182,7 +183,7 @@ Response headers expose routing decisions: `X-Selected-Model`, `X-Task-Type`,
 | Endpoint | Purpose |
 |---|---|
 | `POST /v1/chat/completions` | Routed chat (streaming + autoscale) |
-| `POST /v1/embeddings` | Embeddings (defaults to `nv-embedqa-e5-v5`) |
+| `POST /v1/embeddings` | Embeddings (defaults to `nemotron-3.5-embed-1b`) |
 | `GET /v1/models` | Router registry (`?source=upstream` for NVIDIA's catalog) |
 | `GET /metrics` | Live metrics, routing stats, per-key budgets (JSON) |
 | `GET /metrics/prometheus` | Prometheus text exposition for scraping |
@@ -203,6 +204,7 @@ All settings are environment variables (see [.env.example](./.env.example)):
 | `ENABLE_RATE_LIMIT` / `RATE_LIMIT_REQUESTS` | `True` / `100` | Inbound per-client limit on `/v1/*` |
 | `UPSTREAM_MAX_RETRIES` | `3` | Retries on 429/5xx with backoff |
 | `ENABLE_CACHE` / `MODEL_CACHE_TTL` | `True` / `300` | Response cache + TTL (s) |
+| `ALWAYS_STREAM` | `False` | Stream when `stream` is omitted; explicit `stream=false` returns JSON |
 | `ENABLE_MODEL_FALLBACK` / `MAX_MODEL_FALLBACKS` | `True` / `2` | Fail over to next-best model |
 | `CIRCUIT_BREAKER_ENABLED` / `CIRCUIT_FAILURE_THRESHOLD` | `True` / `3` | Take failing models out of rotation |
 | `MAX_INFLIGHT_REQUESTS` / `MAX_QUEUED_REQUESTS` | `32` / `64` | Concurrency gate + queue depth |
@@ -212,11 +214,12 @@ All settings are environment variables (see [.env.example](./.env.example)):
 | `REQUIRE_API_KEY` / `GATEWAY_API_KEYS` | `False` / – | Optional inbound client auth |
 | `AUTOSCALE_SEQUENTIAL` | `True` | Run sub-agents one at a time (free-tier safe) |
 | `ENABLE_PARKOUR` | `False` | Expose the explicit `parkour` virtual multi-agent model |
-| `PARKOUR_CONDUCTOR_MODEL` / `PARKOUR_SYNTHESIZER_MODEL` | `meta/llama-3.1-70b-instruct` | Models used to plan and synthesize PARKOUR runs |
+| `PARKOUR_CONDUCTOR_MODEL` / `PARKOUR_SYNTHESIZER_MODEL` | `nvidia/nemotron-3-ultra-550b-a55b` | Models used to plan and synthesize PARKOUR runs |
 | `PARKOUR_MAX_NODES` / `PARKOUR_MAX_DEPTH` / `PARKOUR_MAX_CONCURRENCY` | `8` / `3` / `4` | PARKOUR graph and worker bounds |
 | `PARKOUR_MAX_CALLS` / `PARKOUR_TIMEOUT_SECONDS` | `12` / `300` | PARKOUR call and wall-clock bounds |
 | `PARKOUR_MAX_CONTEXT_CHARS` / `PARKOUR_MAX_OUTPUT_CHARS` | `24000` / `24000` | PARKOUR per-node context/output bounds |
-| `PARKOUR_MAX_TOKENS` / `PARKOUR_MAX_COST_USD` | `64000` / `1.0` | PARKOUR aggregate token and estimated-cost bounds |
+| `PARKOUR_MAX_REQUEST_CONTEXT_CHARS` | `400000` | Inbound conversation retained (newest messages first) for synthesis/refinement grounding |
+| `PARKOUR_MAX_TOKENS` / `PARKOUR_MAX_COST_USD` | `1000000` / `1.0` | PARKOUR aggregate token and estimated-cost bounds |
 | `ENABLE_PARKOUR_RESEARCH` | `False` | Allow PARKOUR workers to use the built-in web-research lane |
 | `PARKOUR_RESEARCH_ENDPOINT` / `PARKOUR_RESEARCH_API_KEY` | – / – | HTTPS search-provider endpoint and key (key masked wherever surfaced) |
 | `PARKOUR_RESEARCH_MAX_SEARCHES_PER_RUN` / `..._PER_NODE` | `6` / `2` | Research search-count bounds |
@@ -225,13 +228,13 @@ All settings are environment variables (see [.env.example](./.env.example)):
 | `PARKOUR_RESEARCH_COST_PER_SEARCH_USD` / `..._MAX_COST_USD` | `0.005` / `0.1` | Estimated per-search and per-run research spend (rolled into PARKOUR cost) |
 | `PARKOUR_RESEARCH_ALLOW_DOMAINS` / `..._BLOCK_DOMAINS` | – / – | Comma-separated research domain allow/block lists (block wins) |
 | `ENABLE_PARKOUR_REFINEMENT` | `False` | Verify the PARKOUR answer and iteratively refine it under bounds |
-| `PARKOUR_VERIFIER_MODEL` | `meta/llama-3.1-70b-instruct` | Model that scores/verifies candidate answers |
+| `PARKOUR_VERIFIER_MODEL` | `nvidia/nemotron-3-ultra-550b-a55b` | Model that scores/verifies candidate answers |
 | `PARKOUR_REFINE_MAX_ITERATIONS` / `..._MAX_VERIFIER_CALLS` / `..._MAX_REVISION_CALLS` | `2` / `3` / `2` | Refinement loop call bounds |
 | `PARKOUR_REFINE_TIMEOUT_SECONDS` / `..._MAX_ADDED_TOKENS` / `..._MAX_ADDED_COST_USD` | `120` / `32000` / `0.5` | Added wall-clock, token, and cost bounds (rolled into PARKOUR budget) |
 | `PARKOUR_REFINE_ACCEPT_THRESHOLD` / `..._MIN_IMPROVEMENT` / `..._FEEDBACK_CHARS` | `0.8` / `0.02` / `2000` | Accept score, no-improvement margin, injected-feedback bound |
 | `ENABLE_PARKOUR_ENSEMBLE` | `False` | Fan a node's prompt across a distinct-model panel and combine |
 | `PARKOUR_ENSEMBLE_MODELS` / `PARKOUR_ENSEMBLE_MAX_SIZE` | – / `3` | Panel member model IDs (≥2 distinct) and max members per node |
-| `DEFAULT_EMBEDDING_MODEL` | `nvidia/nv-embedqa-e5-v5` | Embeddings model |
+| `DEFAULT_EMBEDDING_MODEL` | `nvidia/nemotron-3.5-embed-1b` | Embeddings model |
 | `LOG_LEVEL` / `LOG_JSON` | `INFO` / `False` | Logging level / JSON output |
 
 ### Scaling throughput
@@ -286,6 +289,9 @@ streaming progress events, but it does not provide true upstream token streaming
 for internal worker calls. It still rejects tool execution. Keep the feature
 disabled for clients that do not explicitly opt into that tradeoff.
 
+Set `ALWAYS_STREAM=True` to make the gateway return SSE when a client omits the
+`stream` field. An explicit `"stream": false` request still returns JSON.
+
 ### PARKOUR governed research lane
 
 A separate, server-owned web-research capability lets PARKOUR workers ground
@@ -295,6 +301,12 @@ answers in current sources. It is disabled by default and independent of
 needs one) to enable it. Arbitrary client-supplied `tools` are still rejected;
 only the built-in, bounded `parkour_web_search` capability is available, and
 only to server-selected research nodes.
+
+`ENABLE_PARKOUR_RESEARCH=True` by itself does not provide internet access. The
+gateway requires a server-side HTTPS search-provider endpoint. If it is missing,
+`parkour_trace` reports `research.available=false` with
+`reason=provider_endpoint_missing`, and streaming runs emit a bounded
+`research_unavailable` event.
 
 All research egress passes through one adapter that blocks private, loopback,
 link-local, and other non-public targets (SSRF protection, including after DNS

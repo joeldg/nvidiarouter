@@ -9,7 +9,7 @@ import json
 from pathlib import Path
 from collections import deque, defaultdict
 from contextlib import asynccontextmanager
-from typing import Any, AsyncGenerator, Optional, Dict, Deque
+from typing import Any, AsyncGenerator, Optional, Dict, Deque, List
 
 import uvicorn
 from fastapi import FastAPI, HTTPException, Request, BackgroundTasks
@@ -188,6 +188,14 @@ async def _stream_parkour(body: dict, request_id: str) -> AsyncGenerator[str, No
         yield "data: [DONE]\n\n"
 
 
+# @spec[GATEWAY_API.md#Requirements]
+def _stream_requested(body: dict) -> bool:
+    """Resolve client streaming intent with the server default as fallback."""
+    if "stream" in body:
+        return bool(body["stream"])
+    return settings.always_stream
+
+
 # @spec[PARKOUR.md#Requirements]
 async def _handle_parkour(body: dict, request_id: str):
     """Validate and execute an explicitly selected PARKOUR request."""
@@ -205,7 +213,7 @@ async def _handle_parkour(body: dict, request_id: str):
                                "type": "invalid_request_error",
                                "code": "parkour_tools_unsupported"}},
         )
-    if body.get("stream"):
+    if _stream_requested(body):
         return StreamingResponse(
             _stream_parkour(body, request_id),
             media_type="text/event-stream",
@@ -318,6 +326,29 @@ async def _periodic_metrics_save() -> None:
 
 
 # @spec[GATEWAY_API.md#Requirements]
+# @spec[PARKOUR.md#Requirements]
+def _warn_unregistered_models() -> List[str]:
+    """Log configured PARKOUR model IDs the router doesn't know.
+
+    An unregistered explicit model is silently re-routed by task, so a stale
+    ID (NVIDIA retires hosted models often) would otherwise go unnoticed.
+    """
+    configured = {
+        "PARKOUR_CONDUCTOR_MODEL": settings.parkour_conductor_model,
+        "PARKOUR_SYNTHESIZER_MODEL": settings.parkour_synthesizer_model,
+        "PARKOUR_VERIFIER_MODEL": settings.parkour_verifier_model,
+    }
+    for index, model_id in enumerate(settings.parkour_ensemble_panel):
+        configured[f"PARKOUR_ENSEMBLE_MODELS[{index}]"] = model_id
+    missing = [
+        f"{name}={model_id}" for name, model_id in configured.items()
+        if router.model_registry.get_model(model_id) is None
+    ]
+    if missing and settings.enable_parkour:
+        logger.warning("configured models not registered; run discover", models=missing)
+    return missing
+
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     """Initialise and tear down the shared HTTP client and background tasks."""
@@ -326,6 +357,7 @@ async def lifespan(app: FastAPI):
         limits=httpx.Limits(max_connections=100, max_keepalive_connections=20),
     )
     logger.info("HTTP client initialized for NVIDIA NIM API")
+    _warn_unregistered_models()
 
     _load_metrics()
     saver: Optional[asyncio.Task] = None
@@ -766,7 +798,7 @@ async def chat_completions(request: Request, background_tasks: BackgroundTasks):
         body = await request.json()
         messages = body.get("messages", [])
         model = body.get("model")  # Optional model override
-        stream = body.get("stream", False)
+        stream = _stream_requested(body)
         max_tokens = body.get("max_tokens")
         temperature = body.get("temperature")
         # Session affinity key: explicit X-Session-Id header, else the OpenAI
@@ -1179,7 +1211,18 @@ async def list_models(source: str = "router"):
     # Virtual models are explicit local execution strategies. Keep them out of
     # ModelRegistry so routing, fallback, recommendations, and affinity cannot
     # select one as though it were an upstream NIM model.
-    data.extend(list_virtual_models(settings, created))
+    # PARKOUR can only accept what both its conductor and synthesizer accept.
+    parkour_windows = [
+        m.context_window
+        for m in (
+            router.model_registry.get_model(settings.parkour_conductor_model),
+            router.model_registry.get_model(settings.parkour_synthesizer_model),
+        )
+        if m is not None
+    ]
+    data.extend(list_virtual_models(
+        settings, created, min(parkour_windows) if parkour_windows else None
+    ))
     return {"object": "list", "data": data}
 
 

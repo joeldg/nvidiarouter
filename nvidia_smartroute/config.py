@@ -35,6 +35,14 @@ class Settings(BaseSettings):
     )
     # @spec[GATEWAY_API.md#Requirements]
     debug: bool = Field(default=False, description="Enable debug mode")
+    # @spec[GATEWAY_API.md#Requirements]
+    always_stream: bool = Field(
+        default=False,
+        description=(
+            "Stream chat completions when the client omits stream; "
+            "explicit stream=false still returns JSON"
+        ),
+    )
 
     # NVIDIA NIM API settings
     # @spec[SECURITY_AND_KEYS.md#Requirements]
@@ -69,7 +77,7 @@ class Settings(BaseSettings):
     # Model routing settings
     # @spec[ROUTING.md#Requirements]
     default_model: str = Field(
-        default="meta/llama-3.1-70b-instruct",
+        default="nvidia/nemotron-3-ultra-550b-a55b",
         description="Default model to use when routing is not specified",
     )
     # @spec[ROUTING.md#Requirements]
@@ -115,7 +123,7 @@ class Settings(BaseSettings):
     )
     # @spec[MODEL_DISCOVERY.md#Requirements]
     default_embedding_model: str = Field(
-        default="nvidia/nv-embedqa-e5-v5",
+        default="nvidia/nemotron-3.5-embed-1b",
         description="Model used for /v1/embeddings when none is specified",
     )
     # @spec[RECOMMENDATION.md#Requirements]
@@ -157,13 +165,13 @@ class Settings(BaseSettings):
     )
     # @spec[PARKOUR.md#Requirements]
     parkour_conductor_model: str = Field(
-        default="meta/llama-3.1-70b-instruct",
+        default="nvidia/nemotron-3-ultra-550b-a55b",
         min_length=1,
         description="Upstream model used to create PARKOUR execution plans",
     )
     # @spec[PARKOUR.md#Requirements]
     parkour_synthesizer_model: str = Field(
-        default="meta/llama-3.1-70b-instruct",
+        default="nvidia/nemotron-3-ultra-550b-a55b",
         min_length=1,
         description="Upstream model used to synthesize PARKOUR results",
     )
@@ -198,8 +206,15 @@ class Settings(BaseSettings):
         default=24_000, ge=256, description="Maximum retained output per node"
     )
     # @spec[PARKOUR.md#Requirements]
+    parkour_max_request_context_chars: int = Field(
+        default=400_000,
+        ge=256,
+        description="Maximum inbound conversation (newest first) given to "
+        "synthesis and refinement",
+    )
+    # @spec[PARKOUR.md#Requirements]
     parkour_max_tokens: int = Field(
-        default=64_000, ge=1, description="Maximum aggregate tokens per run"
+        default=1_000_000, ge=1, description="Maximum aggregate tokens per run"
     )
     # @spec[PARKOUR.md#Requirements]
     parkour_max_cost_usd: float = Field(
@@ -282,7 +297,7 @@ class Settings(BaseSettings):
     )
     # @spec[PARKOUR_REFINEMENT.md#Requirements]
     parkour_verifier_model: str = Field(
-        default="meta/llama-3.1-70b-instruct",
+        default="nvidia/nemotron-3-ultra-550b-a55b",
         min_length=1,
         description="Upstream model used to verify/score PARKOUR candidate answers",
     )
@@ -559,9 +574,8 @@ class Settings(BaseSettings):
 
     # @spec[PARKOUR_ENSEMBLE.md#Requirements]
     @property
-    def parkour_ensemble_panel(self) -> List[str]:
-        """The effective ensemble panel: distinct model IDs, `parkour` excluded,
-        order-preserving, truncated to the configured maximum panel size."""
+    def parkour_ensemble_configured_panel(self) -> List[str]:
+        """Configured distinct ensemble models before the effective-size cap."""
         raw = self.parkour_ensemble_models or ""
         panel: List[str] = []
         seen = set()
@@ -570,7 +584,15 @@ class Settings(BaseSettings):
                 continue
             seen.add(model_id)
             panel.append(model_id)
-        return panel[: self.parkour_ensemble_max_size]
+        return panel
+
+    # @spec[PARKOUR_ENSEMBLE.md#Requirements]
+    @property
+    def parkour_ensemble_panel(self) -> List[str]:
+        """Return the deterministic effective panel after the size cap."""
+        return self.parkour_ensemble_configured_panel[
+            : self.parkour_ensemble_max_size
+        ]
 
 
 # @spec[GATEWAY_API.md#Requirements]

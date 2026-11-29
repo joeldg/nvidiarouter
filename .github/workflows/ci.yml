@@ -8,11 +8,22 @@ on:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    # Keep check names stable ("test (3.9)"): branch protection requires them.
+    name: test (${{ matrix.python-version }})
+    runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
         python-version: ["3.9", "3.11", "3.12"]
+        os: [ubuntu-latest]
+        include:
+          # ubuntu-latest (26.04) ships no Python 3.9 build; 3.9 stays tested
+          # because deployments still run on it (e.g. macOS system Python).
+          - python-version: "3.9"
+            os: ubuntu-24.04
+        exclude:
+          - python-version: "3.9"
+            os: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
