@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-10T22:30:38.135Z",
+  "generated_at": "2026-11-29T01:58:13.750Z",
   "root": "nvidiarouter",
   "specs_dir": "specs",
   "spec_count": 22,
-  "entity_count": 1075,
+  "entity_count": 1094,
   "links": [
     {
       "entity_id": "code:class:00ecb5aa5fe7b787",
@@ -532,6 +532,66 @@
       ]
     },
     {
+      "entity_id": "code:class:5a8003f242f7b7ba",
+      "entity_name": "Gone",
+      "entity_kind": "class",
+      "spec_filename": "COST.md",
+      "confidence": 0.59,
+      "reasons": [
+        "matched tokens: class, tests/test_features.py"
+      ]
+    },
+    {
+      "entity_id": "code:class:5a8003f242f7b7ba",
+      "entity_name": "Gone",
+      "entity_kind": "class",
+      "spec_filename": "GATEWAY_API.md",
+      "confidence": 0.59,
+      "reasons": [
+        "matched tokens: class, tests/test_features.py"
+      ]
+    },
+    {
+      "entity_id": "code:class:5a8003f242f7b7ba",
+      "entity_name": "Gone",
+      "entity_kind": "class",
+      "spec_filename": "MODEL_DISCOVERY.md",
+      "confidence": 0.59,
+      "reasons": [
+        "matched tokens: class, tests/test_features.py"
+      ]
+    },
+    {
+      "entity_id": "code:class:5a8003f242f7b7ba",
+      "entity_name": "Gone",
+      "entity_kind": "class",
+      "spec_filename": "OBSERVABILITY.md",
+      "confidence": 0.59,
+      "reasons": [
+        "matched tokens: class, tests/test_features.py"
+      ]
+    },
+    {
+      "entity_id": "code:class:5a8003f242f7b7ba",
+      "entity_name": "Gone",
+      "entity_kind": "class",
+      "spec_filename": "ROUTING.md",
+      "confidence": 0.59,
+      "reasons": [
+        "matched tokens: class, tests/test_features.py"
+      ]
+    },
+    {
+      "entity_id": "code:class:5a8003f242f7b7ba",
+      "entity_name": "Gone",
+      "entity_kind": "class",
+      "spec_filename": "SECURITY_AND_KEYS.md",
+      "confidence": 0.59,
+      "reasons": [
+        "matched tokens: class, tests/test_features.py"
+      ]
+    },
+    {
       "entity_id": "code:class:5d47bb9771705504",
       "entity_name": "Citation",
       "entity_kind": "class",
@@ -956,6 +1016,66 @@
       "reasons": [
         "explicit @spec annotation",
         "section: Requirements"
+      ]
+    },
+    {
+      "entity_id": "code:class:c7bd14fbac57543b",
+      "entity_name": "RetiredError",
+      "entity_kind": "class",
+      "spec_filename": "COST.md",
+      "confidence": 0.59,
+      "reasons": [
+        "matched tokens: class, tests/test_features.py"
+      ]
+    },
+    {
+      "entity_id": "code:class:c7bd14fbac57543b",
+      "entity_name": "RetiredError",
+      "entity_kind": "class",
+      "spec_filename": "GATEWAY_API.md",
+      "confidence": 0.59,
+      "reasons": [
+        "matched tokens: class, tests/test_features.py"
+      ]
+    },
+    {
+      "entity_id": "code:class:c7bd14fbac57543b",
+      "entity_name": "RetiredError",
+      "entity_kind": "class",
+      "spec_filename": "MODEL_DISCOVERY.md",
+      "confidence": 0.59,
+      "reasons": [
+        "matched tokens: class, tests/test_features.py"
+      ]
+    },
+    {
+      "entity_id": "code:class:c7bd14fbac57543b",
+      "entity_name": "RetiredError",
+      "entity_kind": "class",
+      "spec_filename": "OBSERVABILITY.md",
+      "confidence": 0.59,
+      "reasons": [
+        "matched tokens: class, tests/test_features.py"
+      ]
+    },
+    {
+      "entity_id": "code:class:c7bd14fbac57543b",
+      "entity_name": "RetiredError",
+      "entity_kind": "class",
+      "spec_filename": "ROUTING.md",
+      "confidence": 0.59,
+      "reasons": [
+        "matched tokens: class, tests/test_features.py"
+      ]
+    },
+    {
+      "entity_id": "code:class:c7bd14fbac57543b",
+      "entity_name": "RetiredError",
+      "entity_kind": "class",
+      "spec_filename": "SECURITY_AND_KEYS.md",
+      "confidence": 0.59,
+      "reasons": [
+        "matched tokens: class, tests/test_features.py"
       ]
     },
     {
@@ -1706,186 +1826,6 @@
       ]
     },
     {
-      "entity_id": "code:function:0d3fc15da1219b98",
-      "entity_name": "_request_context",
-      "entity_kind": "function",
-      "spec_filename": "GATEWAY_API.md",
-      "confidence": 0.71,
-      "reasons": [
-        "matched tokens: def, list, int"
-      ]
-    },
-    {
-      "entity_id": "code:function:0d3fc15da1219b98",
-      "entity_name": "_request_context",
-      "entity_kind": "function",
-      "spec_filename": "IMPLEMENTATION_EVIDENCE.md",
-      "confidence": 0.71,
-      "reasons": [
-        "matched tokens: def, list, int"
-      ]
-    },
-    {
-      "entity_id": "code:function:0d3fc15da1219b98",
-      "entity_name": "_request_context",
-      "entity_kind": "function",
-      "spec_filename": "PARKOUR_ENSEMBLE.md",
-      "confidence": 0.71,
-      "reasons": [
-        "matched tokens: def, list, int"
-      ]
-    },
-    {
-      "entity_id": "code:function:0d3fc15da1219b98",
-      "entity_name": "_request_context",
-      "entity_kind": "function",
-      "spec_filename": "PARKOUR_RESEARCH.md",
-      "confidence": 0.71,
-      "reasons": [
-        "matched tokens: def, list, int"
-      ]
-    },
-    {
-      "entity_id": "code:function:0d3fc15da1219b98",
-      "entity_name": "_request_context",
-      "entity_kind": "function",
-      "spec_filename": "SPEC_GOVERNANCE.md",
-      "confidence": 0.71,
-      "reasons": [
-        "matched tokens: def, list, int"
-      ]
-    },
-    {
-      "entity_id": "code:function:0d3fc15da1219b98",
-      "entity_name": "_request_context",
-      "entity_kind": "function",
-      "spec_filename": "COST.md",
-      "confidence": 0.59,
-      "reasons": [
-        "matched tokens: def, int"
-      ]
-    },
-    {
-      "entity_id": "code:function:0d3fc15da1219b98",
-      "entity_name": "_request_context",
-      "entity_kind": "function",
-      "spec_filename": "GLOBAL_SECURITY.md",
-      "confidence": 0.59,
-      "reasons": [
-        "matched tokens: def, int"
-      ]
-    },
-    {
-      "entity_id": "code:function:0d3fc15da1219b98",
-      "entity_name": "_request_context",
-      "entity_kind": "function",
-      "spec_filename": "MODEL_DISCOVERY.md",
-      "confidence": 0.59,
-      "reasons": [
-        "matched tokens: def, int"
-      ]
-    },
-    {
-      "entity_id": "code:function:0d3fc15da1219b98",
-      "entity_name": "_request_context",
-      "entity_kind": "function",
-      "spec_filename": "OBSERVABILITY.md",
-      "confidence": 0.59,
-      "reasons": [
-        "matched tokens: def, int"
-      ]
-    },
-    {
-      "entity_id": "code:function:0d3fc15da1219b98",
-      "entity_name": "_request_context",
-      "entity_kind": "function",
-      "spec_filename": "PARKOUR_REFINEMENT.md",
-      "confidence": 0.59,
-      "reasons": [
-        "matched tokens: def, int"
-      ]
-    },
-    {
-      "entity_id": "code:function:0d3fc15da1219b98",
-      "entity_name": "_request_context",
-      "entity_kind": "function",
-      "spec_filename": "PARKOUR.md",
-      "confidence": 0.59,
-      "reasons": [
-        "matched tokens: def, int"
-      ]
-    },
-    {
-      "entity_id": "code:function:0d3fc15da1219b98",
-      "entity_name": "_request_context",
-      "entity_kind": "function",
-      "spec_filename": "PROJECT_PROFILE.md",
-      "confidence": 0.59,
-      "reasons": [
-        "matched tokens: def, int"
-      ]
-    },
-    {
-      "entity_id": "code:function:0d3fc15da1219b98",
-      "entity_name": "_request_context",
-      "entity_kind": "function",
-      "spec_filename": "ROUTING.md",
-      "confidence": 0.59,
-      "reasons": [
-        "matched tokens: def, int"
-      ]
-    },
-    {
-      "entity_id": "code:function:0d3fc15da1219b98",
-      "entity_name": "_request_context",
-      "entity_kind": "function",
-      "spec_filename": "SDD_OPERATING_MODEL.md",
-      "confidence": 0.59,
-      "reasons": [
-        "matched tokens: def, int"
-      ]
-    },
-    {
-      "entity_id": "code:function:0d3fc15da1219b98",
-      "entity_name": "_request_context",
-      "entity_kind": "function",
-      "spec_filename": "SECURITY_AND_KEYS.md",
-      "confidence": 0.59,
-      "reasons": [
-        "matched tokens: def, int"
-      ]
-    },
-    {
-      "entity_id": "code:function:0d3fc15da1219b98",
-      "entity_name": "_request_context",
-      "entity_kind": "function",
-      "spec_filename": "SECURITY_AND_SECRETS.md",
-      "confidence": 0.59,
-      "reasons": [
-        "matched tokens: def, int"
-      ]
-    },
-    {
-      "entity_id": "code:function:0d3fc15da1219b98",
-      "entity_name": "_request_context",
-      "entity_kind": "function",
-      "spec_filename": "SPEC_AUTHORING_STANDARD.md",
-      "confidence": 0.59,
-      "reasons": [
-        "matched tokens: def, int"
-      ]
-    },
-    {
-      "entity_id": "code:function:0d3fc15da1219b98",
-      "entity_name": "_request_context",
-      "entity_kind": "function",
-      "spec_filename": "TOKENOMICS.md",
-      "confidence": 0.59,
-      "reasons": [
-        "matched tokens: def, int"
-      ]
-    },
-    {
       "entity_id": "code:function:0d452c7609187d30",
       "entity_name": "test_identical_queries_deduplicated",
       "entity_kind": "function",
@@ -2072,6 +2012,96 @@
       "entity_id": "code:function:1577f32cc456cd4f",
       "entity_name": "fake_chat",
       "entity_kind": "function",
+      "spec_filename": "GATEWAY_API.md",
+      "confidence": 0.83,
+      "reasons": [
+        "matched tokens: def, model, messages, tests/test_features.py"
+      ]
+    },
+    {
+      "entity_id": "code:function:1577f32cc456cd4f",
+      "entity_name": "fake_chat",
+      "entity_kind": "function",
+      "spec_filename": "COST.md",
+      "confidence": 0.71,
+      "reasons": [
+        "matched tokens: def, model, tests/test_features.py"
+      ]
+    },
+    {
+      "entity_id": "code:function:1577f32cc456cd4f",
+      "entity_name": "fake_chat",
+      "entity_kind": "function",
+      "spec_filename": "IMPLEMENTATION_EVIDENCE.md",
+      "confidence": 0.71,
+      "reasons": [
+        "matched tokens: def, model, messages"
+      ]
+    },
+    {
+      "entity_id": "code:function:1577f32cc456cd4f",
+      "entity_name": "fake_chat",
+      "entity_kind": "function",
+      "spec_filename": "MODEL_DISCOVERY.md",
+      "confidence": 0.71,
+      "reasons": [
+        "matched tokens: def, model, tests/test_features.py"
+      ]
+    },
+    {
+      "entity_id": "code:function:1577f32cc456cd4f",
+      "entity_name": "fake_chat",
+      "entity_kind": "function",
+      "spec_filename": "OBSERVABILITY.md",
+      "confidence": 0.71,
+      "reasons": [
+        "matched tokens: def, model, tests/test_features.py"
+      ]
+    },
+    {
+      "entity_id": "code:function:1577f32cc456cd4f",
+      "entity_name": "fake_chat",
+      "entity_kind": "function",
+      "spec_filename": "PARKOUR_ENSEMBLE.md",
+      "confidence": 0.71,
+      "reasons": [
+        "matched tokens: async, def, model"
+      ]
+    },
+    {
+      "entity_id": "code:function:1577f32cc456cd4f",
+      "entity_name": "fake_chat",
+      "entity_kind": "function",
+      "spec_filename": "PARKOUR.md",
+      "confidence": 0.71,
+      "reasons": [
+        "matched tokens: async, def, model"
+      ]
+    },
+    {
+      "entity_id": "code:function:1577f32cc456cd4f",
+      "entity_name": "fake_chat",
+      "entity_kind": "function",
+      "spec_filename": "ROUTING.md",
+      "confidence": 0.71,
+      "reasons": [
+        "matched tokens: def, model, tests/test_features.py"
+      ]
+    },
+    {
+      "entity_id": "code:function:1577f32cc456cd4f",
+      "entity_name": "fake_chat",
+      "entity_kind": "function",
+      "spec_filename": "SECURITY_AND_KEYS.md",
+      "confidence": 0.71,
+      "reasons": [
+        "matched tokens: def, model, tests/test_features.py"
+      ]
+    },
+    {
+      "entity_id": "code:function:1577f32cc456cd4f",
+      "entity_name": "fake_chat",
+      "entity_kind": "function",
       "spec_filename": "COST.md",
       "confidence": 0.71,
       "reasons": [
@@ -2226,6 +2256,66 @@
       "confidence": 0.71,
       "reasons": [
         "matched tokens: def, model, tests/test_features.py"
+      ]
+    },
+    {
+      "entity_id": "code:function:1577f32cc456cd4f",
+      "entity_name": "fake_chat",
+      "entity_kind": "function",
+      "spec_filename": "PARKOUR_REFINEMENT.md",
+      "confidence": 0.59,
+      "reasons": [
+        "matched tokens: def, model"
+      ]
+    },
+    {
+      "entity_id": "code:function:1577f32cc456cd4f",
+      "entity_name": "fake_chat",
+      "entity_kind": "function",
+      "spec_filename": "PARKOUR_RESEARCH.md",
+      "confidence": 0.59,
+      "reasons": [
+        "matched tokens: def, model"
+      ]
+    },
+    {
+      "entity_id": "code:function:1577f32cc456cd4f",
+      "entity_name": "fake_chat",
+      "entity_kind": "function",
+      "spec_filename": "PROJECT_PROFILE.md",
+      "confidence": 0.59,
+      "reasons": [
+        "matched tokens: def, model"
+      ]
+    },
+    {
+      "entity_id": "code:function:1577f32cc456cd4f",
+      "entity_name": "fake_chat",
+      "entity_kind": "function",
+      "spec_filename": "SDD_OPERATING_MODEL.md",
+      "confidence": 0.59,
+      "reasons": [
+        "matched tokens: def, model"
+      ]
+    },
+    {
+      "entity_id": "code:function:1577f32cc456cd4f",
+      "entity_name": "fake_chat",
+      "entity_kind": "function",
+      "spec_filename": "SECURITY_AND_SECRETS.md",
+      "confidence": 0.59,
+      "reasons": [
+        "matched tokens: def, model"
+      ]
+    },
+    {
+      "entity_id": "code:function:1577f32cc456cd4f",
+      "entity_name": "fake_chat",
+      "entity_kind": "function",
+      "spec_filename": "SPEC_GOVERNANCE.md",
+      "confidence": 0.59,
+      "reasons": [
+        "matched tokens: def, model"
       ]
     },
     {
@@ -3856,6 +3946,17 @@
       ]
     },
     {
+      "entity_id": "code:function:27197de97a9be101",
+      "entity_name": "is_retired",
+      "entity_kind": "function",
+      "spec_filename": "ROUTING.md",
+      "confidence": 1,
+      "reasons": [
+        "explicit @spec annotation",
+        "section: Requirements"
+      ]
+    },
+    {
       "entity_id": "code:function:277f3f82327415c7",
       "entity_name": "test_classifier_empty_messages_default_chat",
       "entity_kind": "function",
@@ -4316,6 +4417,17 @@
       "confidence": 0.59,
       "reasons": [
         "matched tokens: def, event"
+      ]
+    },
+    {
+      "entity_id": "code:function:33664f48a601e15e",
+      "entity_name": "_warn_unregistered_models",
+      "entity_kind": "function",
+      "spec_filename": "PARKOUR.md",
+      "confidence": 1,
+      "reasons": [
+        "explicit @spec annotation",
+        "section: Requirements"
       ]
     },
     {
@@ -5766,14 +5878,63 @@
       ]
     },
     {
-      "entity_id": "code:function:45a552667ff94f72",
-      "entity_name": "list_virtual_models",
+      "entity_id": "code:function:49232c29a03a61b2",
+      "entity_name": "test_retired_model_falls_back_and_leaves_routing",
       "entity_kind": "function",
-      "spec_filename": "PARKOUR.md",
-      "confidence": 1,
+      "spec_filename": "COST.md",
+      "confidence": 0.59,
       "reasons": [
-        "explicit @spec annotation",
-        "section: Requirements"
+        "matched tokens: def, tests/test_features.py"
+      ]
+    },
+    {
+      "entity_id": "code:function:49232c29a03a61b2",
+      "entity_name": "test_retired_model_falls_back_and_leaves_routing",
+      "entity_kind": "function",
+      "spec_filename": "GATEWAY_API.md",
+      "confidence": 0.59,
+      "reasons": [
+        "matched tokens: def, tests/test_features.py"
+      ]
+    },
+    {
+      "entity_id": "code:function:49232c29a03a61b2",
+      "entity_name": "test_retired_model_falls_back_and_leaves_routing",
+      "entity_kind": "function",
+      "spec_filename": "MODEL_DISCOVERY.md",
+      "confidence": 0.59,
+      "reasons": [
+        "matched tokens: def, tests/test_features.py"
+      ]
+    },
+    {
+      "entity_id": "code:function:49232c29a03a61b2",
+      "entity_name": "test_retired_model_falls_back_and_leaves_routing",
+      "entity_kind": "function",
+      "spec_filename": "OBSERVABILITY.md",
+      "confidence": 0.59,
+      "reasons": [
+        "matched tokens: def, tests/test_features.py"
+      ]
+    },
+    {
+      "entity_id": "code:function:49232c29a03a61b2",
+      "entity_name": "test_retired_model_falls_back_and_leaves_routing",
+      "entity_kind": "function",
+      "spec_filename": "ROUTING.md",
+      "confidence": 0.59,
+      "reasons": [
+        "matched tokens: def, tests/test_features.py"
+      ]
+    },
+    {
+      "entity_id": "code:function:49232c29a03a61b2",
+      "entity_name": "test_retired_model_falls_back_and_leaves_routing",
+      "entity_kind": "function",
+      "spec_filename": "SECURITY_AND_KEYS.md",
+      "confidence": 0.59,
+      "reasons": [
+        "matched tokens: def, tests/test_features.py"
       ]
     },
     {
@@ -11586,6 +11747,50 @@
       "entity_id": "code:function:81308fc68216d6ac",
       "entity_name": "complete",
       "entity_kind": "function",
+      "spec_filename": "IMPLEMENTATION_EVIDENCE.md",
+      "confidence": 0.95,
+      "reasons": [
+        "entity name appears in spec",
+        "matched tokens: complete, def, complete, messages"
+      ]
+    },
+    {
+      "entity_id": "code:function:81308fc68216d6ac",
+      "entity_name": "complete",
+      "entity_kind": "function",
+      "spec_filename": "PARKOUR_ENSEMBLE.md",
+      "confidence": 0.95,
+      "reasons": [
+        "entity name appears in spec",
+        "matched tokens: complete, async, def, complete"
+      ]
+    },
+    {
+      "entity_id": "code:function:81308fc68216d6ac",
+      "entity_name": "complete",
+      "entity_kind": "function",
+      "spec_filename": "PARKOUR_REFINEMENT.md",
+      "confidence": 0.95,
+      "reasons": [
+        "entity name appears in spec",
+        "matched tokens: complete, def, complete, extra"
+      ]
+    },
+    {
+      "entity_id": "code:function:81308fc68216d6ac",
+      "entity_name": "complete",
+      "entity_kind": "function",
+      "spec_filename": "PARKOUR_RESEARCH.md",
+      "confidence": 0.91,
+      "reasons": [
+        "entity name appears in spec",
+        "matched tokens: complete, def, complete"
+      ]
+    },
+    {
+      "entity_id": "code:function:81308fc68216d6ac",
+      "entity_name": "complete",
+      "entity_kind": "function",
       "spec_filename": "PARKOUR_RESEARCH.md",
       "confidence": 0.91,
       "reasons": [
@@ -11622,6 +11827,36 @@
       "confidence": 0.83,
       "reasons": [
         "matched tokens: def, messages, max_tokens, temperature"
+      ]
+    },
+    {
+      "entity_id": "code:function:81308fc68216d6ac",
+      "entity_name": "complete",
+      "entity_kind": "function",
+      "spec_filename": "GATEWAY_API.md",
+      "confidence": 0.83,
+      "reasons": [
+        "matched tokens: def, messages, max_tokens, temperature"
+      ]
+    },
+    {
+      "entity_id": "code:function:81308fc68216d6ac",
+      "entity_name": "complete",
+      "entity_kind": "function",
+      "spec_filename": "PARKOUR.md",
+      "confidence": 0.59,
+      "reasons": [
+        "matched tokens: async, def"
+      ]
+    },
+    {
+      "entity_id": "code:function:81308fc68216d6ac",
+      "entity_name": "complete",
+      "entity_kind": "function",
+      "spec_filename": "ROUTING.md",
+      "confidence": 0.59,
+      "reasons": [
+        "matched tokens: def, task_type"
       ]
     },
     {
@@ -15728,6 +15963,196 @@
       ]
     },
     {
+      "entity_id": "code:function:b40ea9f0c8d08688",
+      "entity_name": "_request_context",
+      "entity_kind": "function",
+      "spec_filename": "GATEWAY_API.md",
+      "confidence": 0.83,
+      "reasons": [
+        "matched tokens: def, list, optional, int"
+      ]
+    },
+    {
+      "entity_id": "code:function:b40ea9f0c8d08688",
+      "entity_name": "_request_context",
+      "entity_kind": "function",
+      "spec_filename": "PARKOUR_ENSEMBLE.md",
+      "confidence": 0.83,
+      "reasons": [
+        "matched tokens: def, list, optional, int"
+      ]
+    },
+    {
+      "entity_id": "code:function:b40ea9f0c8d08688",
+      "entity_name": "_request_context",
+      "entity_kind": "function",
+      "spec_filename": "PARKOUR_RESEARCH.md",
+      "confidence": 0.83,
+      "reasons": [
+        "matched tokens: def, list, optional, int"
+      ]
+    },
+    {
+      "entity_id": "code:function:b40ea9f0c8d08688",
+      "entity_name": "_request_context",
+      "entity_kind": "function",
+      "spec_filename": "COST.md",
+      "confidence": 0.71,
+      "reasons": [
+        "matched tokens: def, optional, int"
+      ]
+    },
+    {
+      "entity_id": "code:function:b40ea9f0c8d08688",
+      "entity_name": "_request_context",
+      "entity_kind": "function",
+      "spec_filename": "IMPLEMENTATION_EVIDENCE.md",
+      "confidence": 0.71,
+      "reasons": [
+        "matched tokens: def, list, int"
+      ]
+    },
+    {
+      "entity_id": "code:function:b40ea9f0c8d08688",
+      "entity_name": "_request_context",
+      "entity_kind": "function",
+      "spec_filename": "OBSERVABILITY.md",
+      "confidence": 0.71,
+      "reasons": [
+        "matched tokens: def, optional, int"
+      ]
+    },
+    {
+      "entity_id": "code:function:b40ea9f0c8d08688",
+      "entity_name": "_request_context",
+      "entity_kind": "function",
+      "spec_filename": "PARKOUR_REFINEMENT.md",
+      "confidence": 0.71,
+      "reasons": [
+        "matched tokens: def, optional, int"
+      ]
+    },
+    {
+      "entity_id": "code:function:b40ea9f0c8d08688",
+      "entity_name": "_request_context",
+      "entity_kind": "function",
+      "spec_filename": "PARKOUR.md",
+      "confidence": 0.71,
+      "reasons": [
+        "matched tokens: def, optional, int"
+      ]
+    },
+    {
+      "entity_id": "code:function:b40ea9f0c8d08688",
+      "entity_name": "_request_context",
+      "entity_kind": "function",
+      "spec_filename": "ROUTING.md",
+      "confidence": 0.71,
+      "reasons": [
+        "matched tokens: def, optional, int"
+      ]
+    },
+    {
+      "entity_id": "code:function:b40ea9f0c8d08688",
+      "entity_name": "_request_context",
+      "entity_kind": "function",
+      "spec_filename": "SECURITY_AND_KEYS.md",
+      "confidence": 0.71,
+      "reasons": [
+        "matched tokens: def, optional, int"
+      ]
+    },
+    {
+      "entity_id": "code:function:b40ea9f0c8d08688",
+      "entity_name": "_request_context",
+      "entity_kind": "function",
+      "spec_filename": "SPEC_GOVERNANCE.md",
+      "confidence": 0.71,
+      "reasons": [
+        "matched tokens: def, list, int"
+      ]
+    },
+    {
+      "entity_id": "code:function:b40ea9f0c8d08688",
+      "entity_name": "_request_context",
+      "entity_kind": "function",
+      "spec_filename": "GLOBAL_SECURITY.md",
+      "confidence": 0.59,
+      "reasons": [
+        "matched tokens: def, int"
+      ]
+    },
+    {
+      "entity_id": "code:function:b40ea9f0c8d08688",
+      "entity_name": "_request_context",
+      "entity_kind": "function",
+      "spec_filename": "MODEL_DISCOVERY.md",
+      "confidence": 0.59,
+      "reasons": [
+        "matched tokens: def, int"
+      ]
+    },
+    {
+      "entity_id": "code:function:b40ea9f0c8d08688",
+      "entity_name": "_request_context",
+      "entity_kind": "function",
+      "spec_filename": "PROJECT_PROFILE.md",
+      "confidence": 0.59,
+      "reasons": [
+        "matched tokens: def, int"
+      ]
+    },
+    {
+      "entity_id": "code:function:b40ea9f0c8d08688",
+      "entity_name": "_request_context",
+      "entity_kind": "function",
+      "spec_filename": "RECOMMENDATION.md",
+      "confidence": 0.59,
+      "reasons": [
+        "matched tokens: optional, int"
+      ]
+    },
+    {
+      "entity_id": "code:function:b40ea9f0c8d08688",
+      "entity_name": "_request_context",
+      "entity_kind": "function",
+      "spec_filename": "SDD_OPERATING_MODEL.md",
+      "confidence": 0.59,
+      "reasons": [
+        "matched tokens: def, int"
+      ]
+    },
+    {
+      "entity_id": "code:function:b40ea9f0c8d08688",
+      "entity_name": "_request_context",
+      "entity_kind": "function",
+      "spec_filename": "SECURITY_AND_SECRETS.md",
+      "confidence": 0.59,
+      "reasons": [
+        "matched tokens: def, int"
+      ]
+    },
+    {
+      "entity_id": "code:function:b40ea9f0c8d08688",
+      "entity_name": "_request_context",
+      "entity_kind": "function",
+      "spec_filename": "SPEC_AUTHORING_STANDARD.md",
+      "confidence": 0.59,
+      "reasons": [
+        "matched tokens: def, int"
+      ]
+    },
+    {
+      "entity_id": "code:function:b40ea9f0c8d08688",
+      "entity_name": "_request_context",
+      "entity_kind": "function",
+      "spec_filename": "TOKENOMICS.md",
+      "confidence": 0.59,
+      "reasons": [
+        "matched tokens: def, int"
+      ]
+    },
+    {
       "entity_id": "code:function:b4179593a58850cf",
       "entity_name": "test_task_type_detection",
       "entity_kind": "function",
@@ -15943,6 +16368,17 @@
       "entity_name": "build_default_pool",
       "entity_kind": "function",
       "spec_filename": "SECURITY_AND_KEYS.md",
+      "confidence": 1,
+      "reasons": [
+        "explicit @spec annotation",
+        "section: Requirements"
+      ]
+    },
+    {
+      "entity_id": "code:function:b74a266430dc6e2b",
+      "entity_name": "has_curated_context_window",
+      "entity_kind": "function",
+      "spec_filename": "MODEL_DISCOVERY.md",
       "confidence": 1,
       "reasons": [
         "explicit @spec annotation",
@@ -18535,6 +18971,46 @@
       ]
     },
     {
+      "entity_id": "code:function:e0902a487f531e10",
+      "entity_name": "route_request",
+      "entity_kind": "function",
+      "spec_filename": "GATEWAY_API.md",
+      "confidence": 0.59,
+      "reasons": [
+        "matched tokens: def, messages"
+      ]
+    },
+    {
+      "entity_id": "code:function:e0902a487f531e10",
+      "entity_name": "route_request",
+      "entity_kind": "function",
+      "spec_filename": "IMPLEMENTATION_EVIDENCE.md",
+      "confidence": 0.59,
+      "reasons": [
+        "matched tokens: def, messages"
+      ]
+    },
+    {
+      "entity_id": "code:function:e0902a487f531e10",
+      "entity_name": "route_request",
+      "entity_kind": "function",
+      "spec_filename": "PARKOUR_ENSEMBLE.md",
+      "confidence": 0.59,
+      "reasons": [
+        "matched tokens: async, def"
+      ]
+    },
+    {
+      "entity_id": "code:function:e0902a487f531e10",
+      "entity_name": "route_request",
+      "entity_kind": "function",
+      "spec_filename": "PARKOUR.md",
+      "confidence": 0.59,
+      "reasons": [
+        "matched tokens: async, def"
+      ]
+    },
+    {
       "entity_id": "code:function:e0fd7686cc0bcc97",
       "entity_name": "_task",
       "entity_kind": "function",
@@ -19383,6 +19859,16 @@
       "entity_id": "code:function:e7b61d33321be8a7",
       "entity_name": "_metric",
       "entity_kind": "function",
+      "spec_filename": "MODEL_DISCOVERY.md",
+      "confidence": 0.71,
+      "reasons": [
+        "matched tokens: def, str, value"
+      ]
+    },
+    {
+      "entity_id": "code:function:e7b61d33321be8a7",
+      "entity_name": "_metric",
+      "entity_kind": "function",
       "spec_filename": "PARKOUR_ENSEMBLE.md",
       "confidence": 0.71,
       "reasons": [
@@ -19424,16 +19910,6 @@
       "entity_name": "_metric",
       "entity_kind": "function",
       "spec_filename": "COST.md",
-      "confidence": 0.59,
-      "reasons": [
-        "matched tokens: def, str"
-      ]
-    },
-    {
-      "entity_id": "code:function:e7b61d33321be8a7",
-      "entity_name": "_metric",
-      "entity_kind": "function",
-      "spec_filename": "MODEL_DISCOVERY.md",
       "confidence": 0.59,
       "reasons": [
         "matched tokens: def, str"
@@ -21030,6 +21506,16 @@
       "entity_id": "code:function:f1b3ee35d8928a13",
       "entity_name": "test_malformed_plan_is_rejected",
       "entity_kind": "function",
+      "spec_filename": "MODEL_DISCOVERY.md",
+      "confidence": 0.71,
+      "reasons": [
+        "matched tokens: def, value, limits"
+      ]
+    },
+    {
+      "entity_id": "code:function:f1b3ee35d8928a13",
+      "entity_name": "test_malformed_plan_is_rejected",
+      "entity_kind": "function",
       "spec_filename": "SECURITY_AND_KEYS.md",
       "confidence": 0.71,
       "reasons": [
@@ -21041,16 +21527,6 @@
       "entity_name": "test_malformed_plan_is_rejected",
       "entity_kind": "function",
       "spec_filename": "GATEWAY_API.md",
-      "confidence": 0.59,
-      "reasons": [
-        "matched tokens: def, limits"
-      ]
-    },
-    {
-      "entity_id": "code:function:f1b3ee35d8928a13",
-      "entity_name": "test_malformed_plan_is_rejected",
-      "entity_kind": "function",
-      "spec_filename": "MODEL_DISCOVERY.md",
       "confidence": 0.59,
       "reasons": [
         "matched tokens: def, limits"
@@ -21653,11 +22129,20 @@
       "entity_id": "code:function:fefc9e1b3814e370",
       "entity_name": "lifespan",
       "entity_kind": "function",
-      "spec_filename": "GATEWAY_API.md",
-      "confidence": 1,
+      "spec_filename": "PARKOUR_ENSEMBLE.md",
+      "confidence": 0.59,
       "reasons": [
-        "explicit @spec annotation",
-        "section: Requirements"
+        "matched tokens: async, def"
+      ]
+    },
+    {
+      "entity_id": "code:function:fefc9e1b3814e370",
+      "entity_name": "lifespan",
+      "entity_kind": "function",
+      "spec_filename": "PARKOUR.md",
+      "confidence": 0.59,
+      "reasons": [
+        "matched tokens: async, def"
       ]
     },
     {
@@ -29451,6 +29936,17 @@
       ]
     },
     {
+      "entity_id": "code:method:89f52efafaf4a8f0",
+      "entity_name": "retire",
+      "entity_kind": "method",
+      "spec_filename": "ROUTING.md",
+      "confidence": 1,
+      "reasons": [
+        "explicit @spec annotation",
+        "section: Requirements"
+      ]
+    },
+    {
       "entity_id": "code:method:8a47e3057df67071",
       "entity_name": "__init__",
       "entity_kind": "method",
@@ -36302,12 +36798,20 @@
       "start_line": 24
     },
     {
+      "id": "code:function:b454fae546620a7a",
+      "kind": "function",
+      "path": "tests/test_parkour_grounding.py",
+      "name": "test_request_context_keeps_newest_messages_when_over_bound",
+      "signature": "def test_request_context_keeps_newest_messages_when_over_bound():",
+      "start_line": 40
+    },
+    {
       "id": "code:function:c78aaa61b548490c",
       "kind": "function",
       "path": "tests/test_parkour_grounding.py",
       "name": "test_conductor_advertises_only_available_capabilities",
       "signature": "def test_conductor_advertises_only_available_capabilities():",
-      "start_line": 110
+      "start_line": 125
     },
     {
       "id": "code:function:1721c523cde43c85",
@@ -36486,12 +36990,20 @@
       "start_line": 141
     },
     {
+      "id": "code:function:aa4401f9a984a4c8",
+      "kind": "function",
+      "path": "tests/test_parkour_scheduler.py",
+      "name": "test_gateway_worker_treats_null_content_as_empty",
+      "signature": "def test_gateway_worker_treats_null_content_as_empty(monkeypatch):",
+      "start_line": 183
+    },
+    {
       "id": "code:function:c62595e109c6ebed",
       "kind": "function",
       "path": "tests/test_parkour_scheduler.py",
       "name": "test_gateway_worker_preserves_direct_message_roles",
       "signature": "def test_gateway_worker_preserves_direct_message_roles(monkeypatch):",
-      "start_line": 183
+      "start_line": 206
     },
     {
       "id": "code:function:bc28a9c96e89b28f",
@@ -36606,28 +37118,49 @@
       "start_line": 138
     }
   ],
-  "aliases": [],
+  "aliases": [
+    {
+      "previous_id": "code:import:8480e0ba4aa1a92c",
+      "current_id": "code:import:8f81672c4654f714",
+      "reason": "same_path_name"
+    },
+    {
+      "previous_id": "code:function:0d3fc15da1219b98",
+      "current_id": "code:function:b40ea9f0c8d08688",
+      "reason": "same_path_name"
+    },
+    {
+      "previous_id": "code:import:c8d8cc558cd69cc5",
+      "current_id": "code:import:cf239e8eadbe3f39",
+      "reason": "same_path_name"
+    },
+    {
+      "previous_id": "code:import:81ea719e547957d1",
+      "current_id": "code:import:396306192c158485",
+      "reason": "same_hash"
+    }
+  ],
   "coverage": {
-    "governed_entity_count": 649,
-    "linked_entity_count": 557,
-    "unlinked_entity_count": 92,
-    "coverage_ratio": 0.8582,
+    "governed_entity_count": 660,
+    "linked_entity_count": 566,
+    "unlinked_entity_count": 94,
+    "coverage_ratio": 0.8576,
     "linked_by_kind": {
-      "class": 55,
-      "method": 154,
-      "function": 337,
+      "class": 57,
+      "method": 155,
+      "function": 343,
       "route": 11
     },
     "unlinked_by_kind": {
       "class": 25,
-      "function": 67
+      "function": 69
     }
   },
   "drift": {
-    "score": 0.1418,
+    "score": 0.1424,
     "severity": "low",
     "signals": [
-      "92 of 649 governable code entities have no local spec link",
+      "94 of 660 governable code entities have no local spec link",
       "22 local spec documents scanned"
     ]
   },

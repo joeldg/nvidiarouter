@@ -118,7 +118,7 @@ async def _routed_explicit_completion(
         )
         usage = data.get("usage", {}) if isinstance(data, dict) else {}
         result = WorkerResult(
-            data["choices"][0]["message"].get("content", ""),
+            data["choices"][0]["message"].get("content") or "",
             used_model.model_id,
             int(usage.get("total_tokens") or 0),
             compute_cost(
@@ -215,7 +215,7 @@ async def _routed_completion_with_cost(
             int(usage.get("prompt_tokens") or 0),
             int(usage.get("completion_tokens") or 0),
         )
-        content = data["choices"][0]["message"].get("content", "")
+        content = data["choices"][0]["message"].get("content") or ""
         return content, used_model.model_id, tokens, cost
 
     if upstream_budget is None:

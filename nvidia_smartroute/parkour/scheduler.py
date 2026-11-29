@@ -399,7 +399,7 @@ async def routed_gateway_worker(
             int(usage.get("prompt_tokens") or 0),
             int(usage.get("completion_tokens") or 0),
         )
-        content = data["choices"][0]["message"].get("content", "")
+        content = data["choices"][0]["message"].get("content") or ""
         return WorkerResult(
             content, used_model.model_id, tokens, cost, citations=citations
         )
@@ -483,7 +483,7 @@ async def _routed_call(
             int(usage.get("prompt_tokens") or 0),
             int(usage.get("completion_tokens") or 0),
         )
-        content = data["choices"][0]["message"].get("content", "")
+        content = data["choices"][0]["message"].get("content") or ""
         return content, used_model.model_id, tokens, cost
 
     if upstream_budget is None:

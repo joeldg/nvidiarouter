@@ -36,6 +36,21 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - **Packaging**: PyPI-ready metadata, MIT `LICENSE`, and a tag-triggered release
   workflow (Trusted Publishing).
 
+### Fixed
+- **Retired models (HTTP 410)** now fail over like a 404 and are dropped from
+  routing for the rest of the process, so an end-of-lifed NIM model no longer
+  breaks requests routed to it.
+- **Model defaults** moved off models NVIDIA retired in November 2026: PARKOUR
+  roles use `nvidia/nemotron-3-ultra-550b-a55b`, vision uses
+  `nvidia/nemotron-3.5-super-vl-120b-a12b`, embeddings use
+  `nvidia/nemotron-3.5-embed-1b` (2048-dim vectors).
+- **Discovery profiles**: `1t` sizes parse as 1000B, `a52b`-style active-expert
+  tokens are ignored, curated `vision` marks general models that accept
+  images, and preview, CLIP and detector models are no longer routed.
+- **PARKOUR** treats a `null` reply content as empty instead of crashing, and
+  the gateway warns at startup about configured PARKOUR models that are not
+  registered.
+
 ### Notes
 - Verified live against build.nvidia.com throughout development.
 

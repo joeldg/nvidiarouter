@@ -9,7 +9,7 @@ import json
 from pathlib import Path
 from collections import deque, defaultdict
 from contextlib import asynccontextmanager
-from typing import Any, AsyncGenerator, Optional, Dict, Deque
+from typing import Any, AsyncGenerator, Optional, Dict, Deque, List
 
 import uvicorn
 from fastapi import FastAPI, HTTPException, Request, BackgroundTasks
@@ -326,6 +326,29 @@ async def _periodic_metrics_save() -> None:
 
 
 # @spec[GATEWAY_API.md#Requirements]
+# @spec[PARKOUR.md#Requirements]
+def _warn_unregistered_models() -> List[str]:
+    """Log configured PARKOUR model IDs the router doesn't know.
+
+    An unregistered explicit model is silently re-routed by task, so a stale
+    ID (NVIDIA retires hosted models often) would otherwise go unnoticed.
+    """
+    configured = {
+        "PARKOUR_CONDUCTOR_MODEL": settings.parkour_conductor_model,
+        "PARKOUR_SYNTHESIZER_MODEL": settings.parkour_synthesizer_model,
+        "PARKOUR_VERIFIER_MODEL": settings.parkour_verifier_model,
+    }
+    for index, model_id in enumerate(settings.parkour_ensemble_panel):
+        configured[f"PARKOUR_ENSEMBLE_MODELS[{index}]"] = model_id
+    missing = [
+        f"{name}={model_id}" for name, model_id in configured.items()
+        if router.model_registry.get_model(model_id) is None
+    ]
+    if missing and settings.enable_parkour:
+        logger.warning("configured models not registered; run discover", models=missing)
+    return missing
+
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     """Initialise and tear down the shared HTTP client and background tasks."""
@@ -334,6 +357,7 @@ async def lifespan(app: FastAPI):
         limits=httpx.Limits(max_connections=100, max_keepalive_connections=20),
     )
     logger.info("HTTP client initialized for NVIDIA NIM API")
+    _warn_unregistered_models()
 
     _load_metrics()
     saver: Optional[asyncio.Task] = None

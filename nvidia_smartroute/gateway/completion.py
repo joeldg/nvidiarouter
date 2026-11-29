@@ -26,14 +26,34 @@ logger = structlog.get_logger()
 def should_fallback(exc: Exception) -> bool:
     """Whether an upstream failure warrants trying a different model.
 
-    Fall back on 404 (model unavailable), 5xx, and transport errors; not on
-    other 4xx (a bad request will fail identically on every model).
+    Fall back on 404 (model unavailable), 410 (model retired), 5xx, and
+    transport errors; not on other 4xx (a bad request will fail identically on
+    every model).
     """
     resp = getattr(exc, "response", None)
     if resp is not None:
         code = resp.status_code
-        return code == 404 or code >= 500
+        return code in (404, 410) or code >= 500
     return True
+
+
+# @spec[ROUTING.md#Requirements]
+def is_retired(exc: Exception) -> bool:
+    """Whether the upstream reports the model as permanently gone (HTTP 410)."""
+    resp = getattr(exc, "response", None)
+    return resp is not None and resp.status_code == 410
+
+
+def _record_failure(task: str, model_id: str, exc: Exception) -> None:
+    """Book one failed upstream call against the model that served it."""
+    metrics.record_error(model_id)
+    # A retired model never comes back; stop routing to it at all.
+    if is_retired(exc):
+        router.model_registry.retire(model_id)
+    # Only hard upstream failures count against the model's circuit.
+    if settings.circuit_breaker_enabled and should_fallback(exc):
+        breaker.record_failure(model_id)
+    adaptive_router.record(task, model_id, 0.0)
 
 
 # @spec[ROUTING.md#Requirements]
@@ -90,11 +110,7 @@ async def complete_with_fallback(  # noqa: C901
         except KeyPoolExhaustedError:
             raise  # a key problem, not a model problem — don't fail over
         except Exception as exc:
-            metrics.record_error(model.model_id)
-            # Only hard upstream failures count against the model's circuit.
-            if settings.circuit_breaker_enabled and should_fallback(exc):
-                breaker.record_failure(model.model_id)
-            adaptive_router.record(task, model.model_id, 0.0)
+            _record_failure(task, model.model_id, exc)
             last_exc = exc
             if index + 1 < len(candidates) and should_fallback(exc):
                 logger.warning(

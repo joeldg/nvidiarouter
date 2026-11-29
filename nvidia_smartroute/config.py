@@ -77,7 +77,7 @@ class Settings(BaseSettings):
     # Model routing settings
     # @spec[ROUTING.md#Requirements]
     default_model: str = Field(
-        default="google/gemma-4-31b-it",
+        default="nvidia/nemotron-3-ultra-550b-a55b",
         description="Default model to use when routing is not specified",
     )
     # @spec[ROUTING.md#Requirements]
@@ -123,7 +123,7 @@ class Settings(BaseSettings):
     )
     # @spec[MODEL_DISCOVERY.md#Requirements]
     default_embedding_model: str = Field(
-        default="nvidia/nv-embedqa-e5-v5",
+        default="nvidia/nemotron-3.5-embed-1b",
         description="Model used for /v1/embeddings when none is specified",
     )
     # @spec[RECOMMENDATION.md#Requirements]
@@ -165,13 +165,13 @@ class Settings(BaseSettings):
     )
     # @spec[PARKOUR.md#Requirements]
     parkour_conductor_model: str = Field(
-        default="google/gemma-4-31b-it",
+        default="nvidia/nemotron-3-ultra-550b-a55b",
         min_length=1,
         description="Upstream model used to create PARKOUR execution plans",
     )
     # @spec[PARKOUR.md#Requirements]
     parkour_synthesizer_model: str = Field(
-        default="google/gemma-4-31b-it",
+        default="nvidia/nemotron-3-ultra-550b-a55b",
         min_length=1,
         description="Upstream model used to synthesize PARKOUR results",
     )
@@ -297,7 +297,7 @@ class Settings(BaseSettings):
     )
     # @spec[PARKOUR_REFINEMENT.md#Requirements]
     parkour_verifier_model: str = Field(
-        default="google/gemma-4-31b-it",
+        default="nvidia/nemotron-3-ultra-550b-a55b",
         min_length=1,
         description="Upstream model used to verify/score PARKOUR candidate answers",
     )

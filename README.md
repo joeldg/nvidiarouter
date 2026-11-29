@@ -182,7 +182,7 @@ Response headers expose routing decisions: `X-Selected-Model`, `X-Task-Type`,
 | Endpoint | Purpose |
 |---|---|
 | `POST /v1/chat/completions` | Routed chat (streaming + autoscale) |
-| `POST /v1/embeddings` | Embeddings (defaults to `nv-embedqa-e5-v5`) |
+| `POST /v1/embeddings` | Embeddings (defaults to `nemotron-3.5-embed-1b`) |
 | `GET /v1/models` | Router registry (`?source=upstream` for NVIDIA's catalog) |
 | `GET /metrics` | Live metrics, routing stats, per-key budgets (JSON) |
 | `GET /metrics/prometheus` | Prometheus text exposition for scraping |
@@ -213,7 +213,7 @@ All settings are environment variables (see [.env.example](./.env.example)):
 | `REQUIRE_API_KEY` / `GATEWAY_API_KEYS` | `False` / – | Optional inbound client auth |
 | `AUTOSCALE_SEQUENTIAL` | `True` | Run sub-agents one at a time (free-tier safe) |
 | `ENABLE_PARKOUR` | `False` | Expose the explicit `parkour` virtual multi-agent model |
-| `PARKOUR_CONDUCTOR_MODEL` / `PARKOUR_SYNTHESIZER_MODEL` | `google/gemma-4-31b-it` | Models used to plan and synthesize PARKOUR runs |
+| `PARKOUR_CONDUCTOR_MODEL` / `PARKOUR_SYNTHESIZER_MODEL` | `nvidia/nemotron-3-ultra-550b-a55b` | Models used to plan and synthesize PARKOUR runs |
 | `PARKOUR_MAX_NODES` / `PARKOUR_MAX_DEPTH` / `PARKOUR_MAX_CONCURRENCY` | `8` / `3` / `4` | PARKOUR graph and worker bounds |
 | `PARKOUR_MAX_CALLS` / `PARKOUR_TIMEOUT_SECONDS` | `12` / `300` | PARKOUR call and wall-clock bounds |
 | `PARKOUR_MAX_CONTEXT_CHARS` / `PARKOUR_MAX_OUTPUT_CHARS` | `24000` / `24000` | PARKOUR per-node context/output bounds |
@@ -227,13 +227,13 @@ All settings are environment variables (see [.env.example](./.env.example)):
 | `PARKOUR_RESEARCH_COST_PER_SEARCH_USD` / `..._MAX_COST_USD` | `0.005` / `0.1` | Estimated per-search and per-run research spend (rolled into PARKOUR cost) |
 | `PARKOUR_RESEARCH_ALLOW_DOMAINS` / `..._BLOCK_DOMAINS` | – / – | Comma-separated research domain allow/block lists (block wins) |
 | `ENABLE_PARKOUR_REFINEMENT` | `False` | Verify the PARKOUR answer and iteratively refine it under bounds |
-| `PARKOUR_VERIFIER_MODEL` | `google/gemma-4-31b-it` | Model that scores/verifies candidate answers |
+| `PARKOUR_VERIFIER_MODEL` | `nvidia/nemotron-3-ultra-550b-a55b` | Model that scores/verifies candidate answers |
 | `PARKOUR_REFINE_MAX_ITERATIONS` / `..._MAX_VERIFIER_CALLS` / `..._MAX_REVISION_CALLS` | `2` / `3` / `2` | Refinement loop call bounds |
 | `PARKOUR_REFINE_TIMEOUT_SECONDS` / `..._MAX_ADDED_TOKENS` / `..._MAX_ADDED_COST_USD` | `120` / `32000` / `0.5` | Added wall-clock, token, and cost bounds (rolled into PARKOUR budget) |
 | `PARKOUR_REFINE_ACCEPT_THRESHOLD` / `..._MIN_IMPROVEMENT` / `..._FEEDBACK_CHARS` | `0.8` / `0.02` / `2000` | Accept score, no-improvement margin, injected-feedback bound |
 | `ENABLE_PARKOUR_ENSEMBLE` | `False` | Fan a node's prompt across a distinct-model panel and combine |
 | `PARKOUR_ENSEMBLE_MODELS` / `PARKOUR_ENSEMBLE_MAX_SIZE` | – / `3` | Panel member model IDs (≥2 distinct) and max members per node |
-| `DEFAULT_EMBEDDING_MODEL` | `nvidia/nv-embedqa-e5-v5` | Embeddings model |
+| `DEFAULT_EMBEDDING_MODEL` | `nvidia/nemotron-3.5-embed-1b` | Embeddings model |
 | `LOG_LEVEL` / `LOG_JSON` | `INFO` / `False` | Logging level / JSON output |
 
 ### Scaling throughput

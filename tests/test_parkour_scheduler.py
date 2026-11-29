@@ -138,7 +138,11 @@ def test_recursive_worker_model_is_rejected():
         )
 
 
-def test_gateway_worker_uses_router_and_existing_fallback_path(monkeypatch):
+# Reasoning models return content: null when their budget runs out.
+@pytest.mark.parametrize("content, expected", [("done", "done"), (None, "")])
+def test_gateway_worker_uses_router_and_existing_fallback_path(
+    monkeypatch, content, expected
+):
     import nvidia_smartroute.gateway.completion as completion
     import nvidia_smartroute.parkour.scheduler as scheduler
     import nvidia_smartroute.routing.router as routing
@@ -160,7 +164,7 @@ def test_gateway_worker_uses_router_and_existing_fallback_path(monkeypatch):
         calls.append("fallback")
         return (
             {
-                "choices": [{"message": {"content": "done"}}],
+                "choices": [{"message": {"content": content}}],
                 "usage": {
                     "prompt_tokens": 2,
                     "completion_tokens": 3,
@@ -175,7 +179,7 @@ def test_gateway_worker_uses_router_and_existing_fallback_path(monkeypatch):
     monkeypatch.setattr(completion, "complete_with_fallback", complete)
     result = asyncio.run(scheduler.routed_gateway_worker(_node("one"), []))
     assert calls == ["route", "fallback"]
-    assert result.output == "done"
+    assert result.output == expected
     assert result.model_id == "worker-model"
     assert result.tokens == 5
 
