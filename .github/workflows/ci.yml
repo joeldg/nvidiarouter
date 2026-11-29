@@ -8,6 +8,8 @@ on:
 
 jobs:
   test:
+    # Keep check names stable ("test (3.9)"): branch protection requires them.
+    name: test (${{ matrix.python-version }})
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
