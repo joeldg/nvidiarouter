@@ -737,12 +737,12 @@ def benchmark(  # noqa: C901
     table.add_column("OK", justify="right")
     table.add_column("p50 ms", justify="right")
     table.add_column("tok/s", justify="right")
-    for r in rows:
-        params = f"{r['params']:.0f}" if r["params"] else "?"
+    for row in rows:
+        params = f"{row['params']:.0f}" if row["params"] else "?"
         table.add_row(
-            r["model"], params, f"{r['ok']}/{per_model}",
-            f"{r['p50_ms']:.0f}" if r["p50_ms"] else "-",
-            f"{r['tps']}" if r["tps"] else "-",
+            row["model"], params, f"{row['ok']}/{per_model}",
+            f"{row['p50_ms']:.0f}" if row["p50_ms"] else "-",
+            f"{row['tps']}" if row["tps"] else "-",
         )
     console.print(table)
     winners = [r for r in rows if r["ok"] == per_model and r["tps"]]

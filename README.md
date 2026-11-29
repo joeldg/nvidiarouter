@@ -103,11 +103,12 @@ Example output:
 
 ```
 Model leaderboard (fastest first)
-  nvidia/nemotron-3-super-120b   120B   683ms   70.3 tok/s
-  mistralai/mistral-large-3-675b 675B   740ms   64.8 tok/s
-  z-ai/glm-5.2                   355B  1420ms   32.7 tok/s
-  moonshotai/kimi-k2.6          1000B  1255ms   31.5 tok/s
-Fastest reliable model: nvidia/nemotron-3-super-120b (120B, 70.3 tok/s)
+  nvidia/nemotron-3.5-lightning-30b-a3b    30B   325ms  126.9 tok/s
+  nvidia/nemotron-3.5-super-vl-120b-a12b  120B   409ms  110.0 tok/s
+  nvidia/nemotron-3-ultra-550b-a55b       550B   911ms   53.2 tok/s
+  minimaxai/minimax-m3.1-flash            428B  1487ms   32.2 tok/s
+  moonshotai/kimi-k3.1-pro               2800B 34122ms    1.4 tok/s
+Fastest reliable model: nvidia/nemotron-3.5-lightning-30b-a3b (30B, 126.9 tok/s)
 ```
 
 ### Watch it under load
